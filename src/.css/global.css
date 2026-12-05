@@ -185,6 +185,8 @@ a {
 }
 
 .languages {
+  display: inline-block;
+  font-size: 0.9em;
   width: 0.9em;
   height: 0.9em;
   margin-right: -0.3em;
