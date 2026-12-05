@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "devicon";
+  src: url("/.font/devicon.woff") format("woff");
+  font-style: normal;
+  font-weight: normal;
+  font-display: block;
+}
+
+.devicon {
+  display: inline-block;
+  font-family: "devicon" !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+}
+
+.devicon-rust-plain::before {
+  content: "\ebe6";
+}
+
+.devicon-c-plain-wordmark::before {
+  content: "\ee07";
+}
+
+.devicon-haskell-plain::before {
+  content: "\ea58";
+}
