@@ -95,10 +95,7 @@ console.warn("DO NOT DISTURB ME!");
 
 try {
   const t = new Date();
-  if (
-    location.search.includes("bday") ||
-    (t.getMonth() === 8 && t.getDate() === 17 && !sessionStorage.bday)
-  ) {
+  if (t.getMonth() === 8 && t.getDate() === 17 && !sessionStorage.bday) {
     sessionStorage.bday = 1;
     import("/.js/birthday.js");
   }
