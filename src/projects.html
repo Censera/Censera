@@ -1,153 +1,209 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Projects</title>
-    <link rel="stylesheet" href="/.css/projects.css" />
-    <link rel="stylesheet" href="/.css/global.css" />
-    <link rel="icon" type="image/x-icon" href="/.img/favicon/prj.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#242120" />
-    <meta
-      name="description"
-      content="Projects related to systems programming, compilers, and software development"
-    />
-    <meta name="format-detection" content="telephone=no" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta property="og:title" content="Censera's Projects" />
-    <meta property="og:description" content="Projects I've worked on and things I've built." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://censera.space/projects" />
-    <meta
-      property="og:image"
-      content="https://censera.me/.img/favicon/prj.ico"
-    />
-    <link
-      rel="preload"
-      href="/.font/Lilex[wght].ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/.font/Lilex-Italic[wght].ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-  </head>
-  <body>
-    <main>
-      <h1 class="enter" style="--i: 0">Projects</h1>
-      <p class="enter" style="--i: 1">
-        Here are some of the projects I've worked on or am still working on
-      </p>
-      <p class="enter" style="--i: 2">
-        <span class="wip" title="Work In Progress">*</span> Indicates a
-        work in progress
-      </p>
-      <div class="projects enter" style="--i: 3">
-        <article class="project">
-          <a href="https://github.com/Censera/astry" class="name" target="_blank" rel="noopener"
-            >astry<span class="wip" title="Work In Progress">*</span></a
-          >
-          <p class="description">
-            A compiled programming language focused on game development
-          </p>
-          <span class="language">Rust</span>
-        </article>
-        <article class="project">
-          <a href="https://github.com/Censera/ani" class="name" target="_blank" rel="noopener"
-            >ani<span class="wip" title="Work In Progress">*</span></a
-          >
-          <p class="description">
-            A standalone library for interacting with LLVM
-          </p>
-          <span class="language">Rust</span>
-        </article>
-        <article class="project">
-          <a href="https://github.com/Censera/fs" class="name" target="_blank" rel="noopener"
-            >fs</a
-          >
-          <p class="description">
-            A utility for measuring the size of files and directories, with
-            formatted and configurable output
-          </p>
-          <span class="language">Rust</span>
-        </article>
-        <article class="project">
-          <a href="https://github.com/Censera/palette" class="name" target="_blank" rel="noopener"
-            >palette</a
-          >
-          <p class="description">
-            A utility for inspecting the 16-color terminal palette and
-            converting between color codes
-          </p>
-          <span class="language">Rust</span>
-        </article>
-        <article class="project">
-          <a href="https://github.com/Censera/ungit" class="name" target="_blank" rel="noopener"
-            >ungit</a
-          >
-          <p class="description">
-            A Git wrapper designed to make workflows safer and prevent
-            accidental breakage
-          </p>
-          <span class="language">Rust</span>
-        </article>
-        <article class="project">
-          <a href="https://github.com/Censera/stats" class="name" target="_blank" rel="noopener"
-            >stats</a
-          >
-          <p class="description">
-            A utility for displaying detailed metadata and status information
-            about files and directories
-          </p>
-          <span class="language">Rust</span>
-        </article>
-        <article class="project">
-          <a href="https://github.com/Censera/shrimp" class="name" target="_blank" rel="noopener"
-            >shrimp<span class="wip" title="Work In Progress">*</span></a
-          >
-          <p class="description">
-            A shell and interpreter for a custom shell scripting language
-          </p>
-          <span class="language">Rust</span>
-        </article>
-        <article class="project">
-          <a href="https://github.com/Censera/clip" class="name" target="_blank" rel="noopener"
-            >clip</a
-          >
-          <p class="description">
-            A utility for copying file contents directly to the system
-            clipboard, avoiding the need for manual selection
-          </p>
-          <span class="language">C</span>
-        </article>
-        <article class="project">
-          <a href="https://github.com/Censera/eyec" class="name" target="_blank" rel="noopener"
-            >Paper/eyec</a
-          >
-          <p class="description">An authentication and security plugin for Paper servers</p>
-          <span class="language">Java</span>
-        </article>
-        <article class="project">
-          <a href="https://github.com/Censera/tpc" class="name" target="_blank" rel="noopener"
-            >Paper/tpc</a
-          >
-          <p class="description">A teleportation plugin for Paper servers</p>
-          <span class="language">Java</span>
-        </article>
-      </div>
-    </main>
-    <p id="link">
-      <span class="highlight"
-        ><a href="/" class="enter" style="--i: 4">::Back</a></span
-      >
-    </p>
-    <span class="highlight"> <script src="/.js/main.js"></script></span>
-  </body>
+    <head>
+        <meta charset="utf-8" />
+        <title>Projects</title>
+        <link rel="stylesheet" href="/.css/projects.css" />
+        <link rel="stylesheet" href="/.css/global.css" />
+        <link rel="icon" type="image/x-icon" href="/.img/favicon/prj.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#242120" />
+        <meta
+            name="description"
+            content="Projects related to systems programming, compilers, and software development"
+        />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta name="color-scheme" content="dark light" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta property="og:title" content="Censera's Projects" />
+        <meta
+            property="og:description"
+            content="Projects I've worked on and things I've built."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://censera.space/projects" />
+        <meta
+            property="og:image"
+            content="https://censera.me/.img/favicon/prj.ico"
+        />
+        <link
+            rel="preload"
+            href="/.font/Lilex[wght].ttf"
+            as="font"
+            type="font/ttf"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="/.font/Lilex-Italic[wght].ttf"
+            as="font"
+            type="font/ttf"
+            crossorigin
+        />
+    </head>
+    <body>
+        <main>
+            <h1 class="enter" style="--i: 0">Projects</h1>
+            <p class="enter" style="--i: 1">
+                Here are some of the projects I've worked on or am still working
+                on
+            </p>
+            <p class="enter" style="--i: 2">
+                <span class="wip" title="Work In Progress">*</span> Indicates a
+                work in progress
+            </p>
+            <div class="projects enter" style="--i: 3">
+                <article class="project">
+                    <a
+                        href="https://github.com/Censera/astry"
+                        class="name"
+                        target="_blank"
+                        rel="noopener"
+                        >astry<span class="wip" title="Work In Progress"
+                            >*</span
+                        ></a
+                    >
+                    <p class="description">
+                        A compiled programming language focused on game
+                        development
+                    </p>
+                    <span class="language">Rust</span>
+                </article>
+                <article class="project">
+                    <a
+                        href="https://github.com/Censera/ani"
+                        class="name"
+                        target="_blank"
+                        rel="noopener"
+                        >ani<span class="wip" title="Work In Progress"
+                            >*</span
+                        ></a
+                    >
+                    <p class="description">
+                        A standalone library for interacting with LLVM
+                    </p>
+                    <span class="language">Rust</span>
+                </article>
+                <article class="project">
+                    <a
+                        href="https://github.com/Censera/fs"
+                        class="name"
+                        target="_blank"
+                        rel="noopener"
+                        >fs</a
+                    >
+                    <p class="description">
+                        A utility for measuring the size of files and
+                        directories, with formatted and configurable output
+                    </p>
+                    <span class="language">Rust</span>
+                </article>
+                <article class="project">
+                    <a
+                        href="https://github.com/Censera/palette"
+                        class="name"
+                        target="_blank"
+                        rel="noopener"
+                        >palette</a
+                    >
+                    <p class="description">
+                        A utility for inspecting the 16-color terminal palette
+                        and converting between color codes
+                    </p>
+                    <span class="language">Rust</span>
+                </article>
+                <article class="project">
+                    <a
+                        href="https://github.com/Censera/ungit"
+                        class="name"
+                        target="_blank"
+                        rel="noopener"
+                        >ungit</a
+                    >
+                    <p class="description">
+                        A Git wrapper designed to make workflows safer and
+                        prevent accidental breakage
+                    </p>
+                    <span class="language">Rust</span>
+                </article>
+                <article class="project">
+                    <a
+                        href="https://github.com/Censera/stats"
+                        class="name"
+                        target="_blank"
+                        rel="noopener"
+                        >stats</a
+                    >
+                    <p class="description">
+                        A utility for displaying detailed metadata and status
+                        information about files and directories
+                    </p>
+                    <span class="language">Rust</span>
+                </article>
+                <article class="project">
+                    <a
+                        href="https://github.com/Censera/shrimp"
+                        class="name"
+                        target="_blank"
+                        rel="noopener"
+                        >shrimp<span class="wip" title="Work In Progress"
+                            >*</span
+                        ></a
+                    >
+                    <p class="description">
+                        A shell and interpreter for a custom shell scripting
+                        language
+                    </p>
+                    <span class="language">Rust</span>
+                </article>
+                <article class="project">
+                    <a
+                        href="https://github.com/Censera/clip"
+                        class="name"
+                        target="_blank"
+                        rel="noopener"
+                        >clip</a
+                    >
+                    <p class="description">
+                        A utility for copying file contents directly to the
+                        system clipboard, avoiding the need for manual selection
+                    </p>
+                    <span class="language">C</span>
+                </article>
+                <article class="project">
+                    <a
+                        href="https://github.com/Censera/eyec"
+                        class="name"
+                        target="_blank"
+                        rel="noopener"
+                        >Paper/eyec</a
+                    >
+                    <p class="description">
+                        An authentication and security plugin for Paper servers
+                    </p>
+                    <span class="language">Java</span>
+                </article>
+                <article class="project">
+                    <a
+                        href="https://github.com/Censera/tpc"
+                        class="name"
+                        target="_blank"
+                        rel="noopener"
+                        >Paper/tpc</a
+                    >
+                    <p class="description">
+                        A teleportation plugin for Paper servers
+                    </p>
+                    <span class="language">Java</span>
+                </article>
+            </div>
+        </main>
+        <p id="link">
+            <span class="highlight"
+                ><a href="/" class="enter" style="--i: 4">::Back</a></span
+            >
+        </p>
+        <span class="highlight"> <script src="/.js/main.js"></script></span>
+    </body>
 </html>

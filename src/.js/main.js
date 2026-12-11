@@ -13,10 +13,7 @@ window.waitForPageLoad = (promise) => {
 };
 
 async function finishLoading() {
-  await Promise.allSettled([
-    document.fonts.ready,
-    ...pendingLoads,
-  ]);
+  await Promise.allSettled([document.fonts.ready, ...pendingLoads]);
 
   clearTimeout(loaderTimer);
   root.classList.remove("loading");
@@ -100,3 +97,5 @@ try {
     import("/.js/birthday.js");
   }
 } catch {}
+
+import("/.js/chtasaba.js");

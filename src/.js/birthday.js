@@ -1,6 +1,6 @@
 {
   const toast = document.createElement("div");
-  toast.textContent = "its my birthday 😃";
+  toast.textContent = "its my birthday 🥳";
   toast.style.cssText =
     "position:fixed;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));z-index:10000;" +
     "padding:.3rem 1rem;border-radius:999px;background:var(--bg,#222);color:var(--fg,#eee);" +
@@ -53,24 +53,24 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
   const pieces = [];
 
-  // Two cannons from the bottom corners.
   for (let i = 0; i < 100; i++) {
-    const up = rnd(-1.35, -1.0); // up and to the right (y points down)
+    const up = rnd(-1.35, -1.0);
     pieces.push(piece(0, H, up, rnd(14, 30)));
-    pieces.push(piece(W, H, Math.PI - rnd(-1.35, -1.0), rnd(14, 30))); // mirrored
+    pieces.push(piece(W, H, Math.PI - rnd(-1.35, -1.0), rnd(14, 30)));
   }
 
   let last = performance.now();
   const start = last;
 
   const frame = (now) => {
-    const k = Math.min((now - last) / 16.67, 3); // 1 = one frame at 60 Hz
+    const k = Math.min((now - last) / 16.67, 3);
     last = now;
 
-    // A light rain from the top for the first 2 seconds.
     if (now - start < 2000) {
       for (let i = 0; i < 2; i++) {
-        pieces.push(piece(rnd(0, W), -10, Math.PI / 2 + rnd(-0.4, 0.4), rnd(2, 5)));
+        pieces.push(
+          piece(rnd(0, W), -10, Math.PI / 2 + rnd(-0.4, 0.4), rnd(2, 5)),
+        );
       }
     }
 

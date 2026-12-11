@@ -1,185 +1,185 @@
 @import url("/.font/devicon.css");
 
 @font-face {
-  font-family: "Lilex";
-  src: url("/.font/Lilex[wght].ttf") format("ttf");
-  font-weight: 100 700;
-  font-style: normal;
+    font-family: "Lilex";
+    src: url("/.font/Lilex[wght].ttf") format("ttf");
+    font-weight: 100 700;
+    font-style: normal;
 }
 
 @font-face {
-  font-family: "Lilex";
-  src: url("/.font/Lilex-Italic[wght].ttf") format("ttf");
-  font-weight: 100 700;
-  font-style: italic;
+    font-family: "Lilex";
+    src: url("/.font/Lilex-Italic[wght].ttf") format("ttf");
+    font-weight: 100 700;
+    font-style: italic;
 }
 
 @font-face {
-  font-family: "devicon";
-  src: url("/.font/devicon.woff") format("woff");
-  font-style: normal;
-  font-weight: normal;
-  font-display: block;
+    font-family: "devicon";
+    src: url("/.font/devicon.woff") format("woff");
+    font-style: normal;
+    font-weight: normal;
+    font-display: block;
 }
 
 .icon {
-  display: inline-block;
-  font-family: "devicon" !important;
-  font-style: normal;
-  font-weight: normal;
-  line-height: 1;
-  margin-right: .2em; 
+    display: inline-block;
+    font-family: "devicon" !important;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    margin-right: 0.2em;
 }
 
 :root {
-  --bg: oklch(25.1% 0.0049 39.394);
-  --fg: oklch(90% 0.0291 91.657);
-  --accent: oklch(70.4% 0.0898 55.952);
-  --secondary: oklch(62.38% 0.12171 27.99);
-  --scroll: var(--accent);
+    --bg: oklch(25.1% 0.0049 39.394);
+    --fg: oklch(90% 0.0291 91.657);
+    --accent: oklch(70.4% 0.0898 55.952);
+    --secondary: oklch(62.38% 0.12171 27.99);
+    --scroll: var(--accent);
 
-  font-variant-ligatures: common-ligatures contextual;
-  font-variant-numeric: oldstyle-nums proportional-nums;
-  font-variant-caps: normal;
-  font-feature-settings: "zero" 1;
+    font-variant-ligatures: common-ligatures contextual;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    font-variant-caps: normal;
+    font-feature-settings: "zero" 1;
 }
 
 .bg {
-  color: var(--bg);
+    color: var(--bg);
 }
 
 .fg {
-  color: var(--fg);
+    color: var(--fg);
 }
 
 .accent {
-  color: var(--accent);
+    color: var(--accent);
 }
 
 .secondary {
-  color: var(--secondary);
+    color: var(--secondary);
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 html {
-  width: 100%;
-  min-height: 100%;
-  margin: 0;
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
 
-  scrollbar-width: none;
-  cursor: url("/.img/cursor/default.png"), auto;
+    scrollbar-width: none;
+    cursor: url("/.img/cursor/default.png"), auto;
 }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
 
-  font-family: "Lilex", monospace;
-  font-size: 1rem;
-  line-height: 1.6;
+    font-family: "Lilex", monospace;
+    font-size: 1rem;
+    line-height: 1.6;
 }
 
 ::selection {
-  color: var(--bg);
-  background: var(--accent);
+    color: var(--bg);
+    background: var(--accent);
 }
 
 html.loading::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  background: var(--bg);
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: var(--bg);
 }
 
 html.loading::before {
-  content: "";
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 9999;
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 9999;
 
-  width: 1rem;
-  height: 1rem;
-  margin: -0.5rem;
+    width: 1rem;
+    height: 1rem;
+    margin: -0.5rem;
 
-  border: 3px solid oklch(from var(--accent) l c h / 20%);
-  border-top-color: var(--accent);
-  border-radius: 50%;
+    border: 3px solid oklch(from var(--accent) l c h / 20%);
+    border-top-color: var(--accent);
+    border-radius: 50%;
 
-  animation: spin 400ms linear infinite;
+    animation: spin 400ms linear infinite;
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .enter {
-  opacity: 0;
-  transform: translateY(8px);
-  animation: none;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: none;
 }
 
 html.loaded .enter {
-  animation: enter 700ms ease-out both;
-  animation-delay: calc(var(--i, 0) * 60ms);
+    animation: enter 700ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 60ms);
 }
 
 @keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 1;
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1;
 
-  height: 5rem;
-  background: linear-gradient(to bottom, var(--bg), transparent);
-  opacity: 0;
+    height: 5rem;
+    background: linear-gradient(to bottom, var(--bg), transparent);
+    opacity: 0;
 
-  pointer-events: none;
-  transition: opacity 300ms ease;
+    pointer-events: none;
+    transition: opacity 300ms ease;
 }
 
 body::after {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
 
-  height: 5rem;
-  background: linear-gradient(to bottom, transparent, var(--bg));
+    height: 5rem;
+    background: linear-gradient(to bottom, transparent, var(--bg));
 
-  pointer-events: none;
-  transition: opacity 300ms ease;
+    pointer-events: none;
+    transition: opacity 300ms ease;
 }
 
 body:not(.at-start)::before {
-  opacity: 1;
+    opacity: 1;
 }
 
 body.at-end::after {
-  opacity: 0;
+    opacity: 0;
 }
 
 li::marker {
-  content: "\2014\20";
+    content: "\2014\20";
 }
 
 li::marker,
@@ -189,47 +189,47 @@ a,
 #ce,
 #t,
 #u {
-  color: var(--accent);
-  font-weight: 500;
+    color: var(--accent);
+    font-weight: 500;
 }
 
 h1,
 h2,
 h3 {
-  font-weight: 500;
+    font-weight: 500;
 }
 
 a {
-  text-decoration: none;
+    text-decoration: none;
 }
 
 #link {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
 #link .pages,
 #link .contacts {
-  padding: 0 2rem;
+    padding: 0 2rem;
 }
 
 .languages {
-  display: inline-block;
-  font-size: 0.9em;
-  width: 0.9em;
-  height: 0.9em;
-  margin-right: -0.3em;
-  color: var(--accent);
-  vertical-align: -0.125em;
+    display: inline-block;
+    font-size: 0.9em;
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: -0.3em;
+    color: var(--accent);
+    vertical-align: -0.125em;
 }
 
 a,
 button,
 #ce {
-  cursor: url("/.img/cursor/pointer.png"), pointer;
+    cursor: url("/.img/cursor/pointer.png"), pointer;
 }
 
 p,
@@ -238,107 +238,107 @@ h2,
 h3,
 input,
 textarea {
-  cursor: url("/.img/cursor/text.png"), text;
+    cursor: url("/.img/cursor/text.png"), text;
 }
 
 .warning {
-  color: var(--secondary);
-  cursor: url("/.img/cursor/non.png"), not-allowed;
-  font-weight: 600;
+    color: var(--secondary);
+    cursor: url("/.img/cursor/non.png"), not-allowed;
+    font-weight: 600;
 }
 
 .warning::selection {
-  background: var(--secondary);
+    background: var(--secondary);
 }
 
 main {
-  width: 720px;
-  margin: 0 auto;
-  padding: 2rem;
+    width: 720px;
+    margin: 0 auto;
+    padding: 2rem;
 }
 
 .jg {
-  display: inline-block;
+    display: inline-block;
 
-  --dur: 270ms;
-  --delay: -80ms;
-  --origin: 50% 50%;
+    --dur: 270ms;
+    --delay: -80ms;
+    --origin: 50% 50%;
 
-  transform-origin: var(--origin);
+    transform-origin: var(--origin);
 }
 
 .jg:hover {
-  animation: wiggle-a var(--dur) linear var(--delay) infinite;
+    animation: wiggle-a var(--dur) linear var(--delay) infinite;
 }
 
 .jg:nth-child(even):hover {
-  animation-name: wiggle-b;
-  --dur: 295ms;
-  --delay: -140ms;
-  --origin: 45% 55%;
+    animation-name: wiggle-b;
+    --dur: 295ms;
+    --delay: -140ms;
+    --origin: 45% 55%;
 }
 
 .jg:nth-child(3n):hover {
-  --dur: 250ms;
-  --delay: -30ms;
-  --origin: 55% 45%;
+    --dur: 250ms;
+    --delay: -30ms;
+    --origin: 55% 45%;
 }
 
 @keyframes wiggle-a {
-  0%,
-  100% {
-    transform: translate(0.4px, -0.3px) rotate(-1.2deg) scale(1.005);
-  }
-  20% {
-    transform: translate(-0.5px, 0.4px) rotate(1.7deg) scale(0.995);
-  }
-  45% {
-    transform: translate(0.3px, 0.5px) rotate(-0.8deg) scale(1.012);
-  }
-  70% {
-    transform: translate(-0.4px, -0.4px) rotate(1.1deg) scale(1);
-  }
+    0%,
+    100% {
+        transform: translate(0.4px, -0.3px) rotate(-1.2deg) scale(1.005);
+    }
+    20% {
+        transform: translate(-0.5px, 0.4px) rotate(1.7deg) scale(0.995);
+    }
+    45% {
+        transform: translate(0.3px, 0.5px) rotate(-0.8deg) scale(1.012);
+    }
+    70% {
+        transform: translate(-0.4px, -0.4px) rotate(1.1deg) scale(1);
+    }
 }
 
 @keyframes wiggle-b {
-  0%,
-  100% {
-    transform: translate(-0.3px, 0.4px) rotate(1.4deg) scale(0.998);
-  }
-  30% {
-    transform: translate(0.5px, -0.4px) rotate(-1.1deg) scale(1.01);
-  }
-  55% {
-    transform: translate(-0.4px, -0.3px) rotate(0.9deg) scale(1.003);
-  }
-  80% {
-    transform: translate(0.3px, 0.5px) rotate(-1.7deg) scale(0.994);
-  }
+    0%,
+    100% {
+        transform: translate(-0.3px, 0.4px) rotate(1.4deg) scale(0.998);
+    }
+    30% {
+        transform: translate(0.5px, -0.4px) rotate(-1.1deg) scale(1.01);
+    }
+    55% {
+        transform: translate(-0.4px, -0.3px) rotate(0.9deg) scale(1.003);
+    }
+    80% {
+        transform: translate(0.3px, 0.5px) rotate(-1.7deg) scale(0.994);
+    }
 }
 
 @media (max-width: 720px) {
-  main {
-    max-width: 100%;
-  }
+    main {
+        max-width: 100%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after {
-    transition: none;
-  }
+    body::before,
+    body::after {
+        transition: none;
+    }
 
-  html::before {
-    animation: none;
-  }
+    html::before {
+        animation: none;
+    }
 
-  html.loaded .enter {
-      animation: none;
-      opacity: 1;
-      transform: none;
-  }
+    html.loaded .enter {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
 
-  .jg:hover {
-    animation: none;
-  }
+    .jg:hover {
+        animation: none;
+    }
 }
