@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>fih</title>
+        <link rel="stylesheet" href="/.css/global.css" />
+        <link rel="icon" type="image/x-icon" href="/.img/favicon/huh.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#242120" />
+        <meta name="description" content="fih" />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta name="color-scheme" content="dark light" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta property="og:title" content="fih" />
+        <meta property="og:description" content="fih" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://censera.space/fih" />
+        <meta
+            property="og:image"
+            content="https://censera.space/.img/favicon/huh.ico"
+        />
+        <link
+            rel="preload"
+            href="/.font/Lilex[wght].ttf"
+            as="font"
+            type="font/ttf"
+            crossorigin
+        />
+        <style>
+            #fih {
+                position: fixed;
+                inset: 0;
+                z-index: 0;
+                background: transparent;
+                pointer-events: none;
+            }
+
+            #fih canvas {
+                display: block;
+                width: 100%;
+                height: 100%;
+                image-rendering: pixelated;
+            }
+        </style>
+
+        <script type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+                }
+            }
+        </script>
+    </head>
+    <body id="fih">
+        <script src="/.js/main.js"></script>
+        <script type="module" src="/.js/fih.js"></script>
+    </body>
+</html>
