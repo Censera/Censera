@@ -93,8 +93,13 @@ body {
     height: 100%;
     display: block;
 
-    opacity: 0.06;
+    opacity: 0;
+    transition: opacity 900ms ease;
     pointer-events: none;
+}
+
+#bo7yra-bg.is-ready {
+    opacity: .06;
 }
 
 body > :not(#bo7yra-bg) {
@@ -360,4 +365,8 @@ main {
     .jg:hover {
         animation: none;
     }
+
+    #bo7yra-bg {
+            transition: none;
+        }
 }

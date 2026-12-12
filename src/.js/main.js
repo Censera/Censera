@@ -15,7 +15,7 @@ window.waitForPageLoad = (promise) => {
 window.waitForPageLoad(
   import("/.js/bo7ayra.js").catch((error) => {
     console.warn("la9ad ghari9na:", error);
-  })
+  }),
 );
 
 async function finishLoading() {

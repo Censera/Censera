@@ -24,3 +24,5 @@ src/tmp/game/logic/fixer.py
 
 *.sh
 !build.sh
+
+gam.txt

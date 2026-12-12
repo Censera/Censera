@@ -7,6 +7,12 @@
   canvas.setAttribute("role", "presentation");
   document.body.prepend(canvas);
 
+  function revealCanvas() {
+    requestAnimationFrame(() => {
+      canvas.classList.add("is-ready");
+    });
+  }
+
   const gl = canvas.getContext("webgl", {
     alpha: false,
     antialias: false,
@@ -28,20 +34,10 @@
       ctx.clearRect(0, 0, w, h);
 
       const gradient = ctx.createLinearGradient(0, 0, w, h);
-      gradient.addColorStop(0.0, "#242120");
-      gradient.addColorStop(0.035, "#36312f");
-      gradient.addColorStop(0.09, "#839c7a");
-      gradient.addColorStop(0.23, "#9cb793");
-      gradient.addColorStop(0.25, "#769f93");
-      gradient.addColorStop(0.27, "#92b9ad");
-      gradient.addColorStop(0.3, "#9cb793");
-      gradient.addColorStop(0.53, "#cb9168");
-      gradient.addColorStop(0.7, "#e2aa82");
-      gradient.addColorStop(0.87, "#c6685d");
-      gradient.addColorStop(0.91, "#db8177");
-      gradient.addColorStop(0.94, "#a27886");
-      gradient.addColorStop(0.955, "#bc919f");
-      gradient.addColorStop(0.975, "#db8177");
+      gradient.addColorStop(0.0, "#12081f");
+      gradient.addColorStop(0.3, "#5a2de0");
+      gradient.addColorStop(0.6, "#ff4da6");
+      gradient.addColorStop(0.9, "#ccff3d");
 
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, w, h);
@@ -112,70 +108,20 @@ vec3 rgb(float r, float g, float b) {
     return vec3(r, g, b) / 255.0;
 }
 
-vec3 blend(float x, float a, float b, vec3 from, vec3 to) {
-    return mix(from, to, smoothstep(a, b, x));
-}
-
 vec3 palette(float x) {
-    vec3 black        = rgb(36.0, 33.0, 32.0);
-    vec3 brightBlack  = rgb(54.0, 49.0, 47.0);
-
-    vec3 green        = rgb(131.0, 156.0, 122.0);
-    vec3 brightGreen  = rgb(156.0, 183.0, 147.0);
-
-    vec3 yellow       = rgb(203.0, 145.0, 104.0);
-    vec3 brightYellow = rgb(226.0, 170.0, 130.0);
-
-    vec3 red           = rgb(198.0, 104.0, 93.0);
-    vec3 brightRed     = rgb(219.0, 129.0, 119.0);
-
-    vec3 cyan          = rgb(118.0, 159.0, 147.0);
-    vec3 brightCyan    = rgb(146.0, 185.0, 173.0);
-    vec3 magenta       = rgb(162.0, 120.0, 134.0);
-    vec3 brightMagenta = rgb(188.0, 145.0, 159.0);
+    vec3 ink    = rgb(36.0, 33.0, 32.0);
+    vec3 violet = rgb(203.0, 145.0, 104.0);
+    vec3 pink   = rgb(219.0, 129.0, 119.0);
+    vec3 lime   = rgb(188.0, 145.0, 159.0);
 
     x = clamp(x, 0.0, 1.0);
 
-    if (x < 0.020)
-        return blend(x, 0.000, 0.020, black, brightBlack);
+    vec3 c = ink;
+    c = mix(c, violet, smoothstep(0.18, 0.30, x));
+    c = mix(c, pink,   smoothstep(0.48, 0.58, x));
+    c = mix(c, lime,   smoothstep(0.78, 0.86, x));
 
-    if (x < 0.065)
-        return blend(x, 0.020, 0.065, brightBlack, green);
-
-    if (x < 0.230)
-        return blend(x, 0.065, 0.230, green, brightGreen);
-
-    if (x < 0.245)
-        return blend(x, 0.230, 0.245, brightGreen, cyan);
-
-    if (x < 0.260)
-        return blend(x, 0.245, 0.260, cyan, brightCyan);
-
-    if (x < 0.285)
-        return blend(x, 0.260, 0.285, brightCyan, brightGreen);
-
-    if (x < 0.560)
-        return blend(x, 0.285, 0.560, brightGreen, yellow);
-
-    if (x < 0.730)
-        return blend(x, 0.560, 0.730, yellow, brightYellow);
-
-    if (x < 0.885)
-        return blend(x, 0.730, 0.885, brightYellow, red);
-
-    if (x < 0.915)
-        return blend(x, 0.885, 0.915, red, brightRed);
-
-    if (x < 0.930)
-        return blend(x, 0.915, 0.930, brightRed, magenta);
-
-    if (x < 0.945)
-        return blend(x, 0.930, 0.945, magenta, brightMagenta);
-
-    if (x < 0.965)
-        return blend(x, 0.945, 0.965, brightMagenta, brightRed);
-
-    return brightRed;
+    return c;
 }
 
 vec3 renderScene(vec2 uv) {
@@ -230,7 +176,7 @@ vec3 renderScene(vec2 uv) {
 
     float grain = g1 + g2 + g3 - 1.5;
 
-    color = color * (1.0 + grain * 0.08) + vec3(grain * 0.009);
+    color = color * (1.0 + grain * 0.12) + vec3(grain * 0.012);
 
     return clamp(color, 0.0, 1.0);
 }
@@ -363,7 +309,6 @@ void main() {
         + vec2(0.0001, 0.0002)
     );
 
-    // Find nearby colour boundaries.
     float left = luminance(
         texture2D(u_source, v_uv - vec2(texel.x * 2.0, 0.0)).rgb
     );
@@ -552,7 +497,6 @@ float organicPatch(
 }
 
 void main() {
-    vec3 sharp = texture2D(u_scene, v_uv).rgb;
     vec3 soft = texture2D(u_orton, v_uv).rgb;
     vec3 liquid = texture2D(u_bloom, v_uv).rgb;
 
@@ -577,6 +521,16 @@ void main() {
 
     float ortonMask = max(cursorOrton, ambientOrton);
     float bloomMask = max(cursorBloom, ambientBloom);
+
+    vec2 center = cursorBloom > ambientBloom ? u_pointer : u_ambient;
+    vec2 shift = (v_uv - center) * 0.08 * bloomMask;
+    vec2 lensUV = center + (v_uv - center) * (1.0 - 0.35 * bloomMask);
+
+    vec3 sharp = vec3(
+        texture2D(u_scene, lensUV + shift).r,
+        texture2D(u_scene, lensUV).g,
+        texture2D(u_scene, lensUV - shift).b
+    );
 
     vec3 ortonLayer = min(
         soft * 1.12 + vec3(0.010),
@@ -609,6 +563,17 @@ void main() {
     );
 
     color *= dimFactor;
+
+    float hi = smoothstep(
+        0.45,
+        0.85,
+        dot(soft, vec3(0.2126, 0.7152, 0.0722))
+    );
+
+    vec3 glow = soft * hi * vec3(1.0, 0.86, 0.96);
+
+    color += glow * (0.9 + 0.8 * bloomMask);
+
     gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
 `;
@@ -987,7 +952,6 @@ void main() {
   const sceneState = loadSceneState();
   const sceneSeed = sceneState.seed;
 
-  // Resume the same scene timeline after a same-tab page navigation.
   start = performance.now() - sceneState.elapsed * 1000;
 
   function saveSceneState() {
@@ -1163,6 +1127,7 @@ void main() {
     }
 
     draw(performance.now());
+    revealCanvas();
   }
 
   function animate(now) {
