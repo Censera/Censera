@@ -1,11 +1,14 @@
 const params = new URLSearchParams(location.search);
 
 const insta =
-  params.get("utm_source") === "ig" &&
-  params.get("utm_medium") === "social" &&
-  params.get("utm_content") === "link_in_bio";
+  !sessionStorage.getItem("insta_seen") &&
+  ((params.get("utm_source") === "ig" &&
+    params.get("utm_medium") === "social" &&
+    params.get("utm_content") === "link_in_bio") ||
+    /Instagram/i.test(navigator.userAgent));
 
 if (insta) {
+  sessionStorage.setItem("insta_seen", "1");
   document.body.innerHTML = `
         <main style="
             width: 100%;
@@ -37,7 +40,6 @@ if (chatgpt) {
         ">
         <p class="enter" style="--i: 0"><span class="highlight" >???????:</span> Chatgibiti umm... why amm I uh.. whoo is thisss <a href=about>guyy</a>?... uhhmm?</p>
         <p class="enter" style="--i: 2"><span class="highlight">Chatbootycheeks:</span> <img src="/.img/fih.webp" alt="fih pic" height="120" style="vertical-align: top;"/></p>
-        <p class="enter" style="--i: 4"><span class="highlight">???????:</span> LMAO</p>
         </main>
     `;
 }

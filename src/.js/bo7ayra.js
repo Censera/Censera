@@ -1,6 +1,15 @@
 (() => {
   if (document.getElementById("bo7yra-bg")) return;
 
+  const cores = navigator.hardwareConcurrency || 4;
+  const memory = navigator.deviceMemory;
+  const veryLowEnd = cores <= 2 && Number.isFinite(memory) && memory <= 2;
+  const lowEnd = cores <= 4 || (Number.isFinite(memory) && memory <= 4);
+  const staticMode = veryLowEnd;
+  const renderScale = veryLowEnd ? 0.65 : lowEnd ? 0.75 : 1.0;
+  const frameInterval = 1000 / (lowEnd ? 20 : 30);
+  const renderDpr = () => Math.min(devicePixelRatio || 1, 1.25) * renderScale;
+
   const canvas = document.createElement("canvas");
   canvas.id = "bo7yra-bg";
   canvas.setAttribute("aria-hidden", "true");
@@ -8,9 +17,9 @@
   document.body.prepend(canvas);
 
   function revealCanvas() {
-    requestAnimationFrame(() => {
-      canvas.classList.add("is-ready");
-    });
+      requestAnimationFrame(() => {
+          canvas.classList.add("is-ready");
+      });
   }
 
   const gl = canvas.getContext("webgl", {
@@ -27,17 +36,27 @@
     if (!ctx) return;
 
     const paint = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 1.25);
+      const dpr = renderDpr();
       const w = (canvas.width = Math.max(1, Math.floor(innerWidth * dpr)));
       const h = (canvas.height = Math.max(1, Math.floor(innerHeight * dpr)));
 
       ctx.clearRect(0, 0, w, h);
 
       const gradient = ctx.createLinearGradient(0, 0, w, h);
-      gradient.addColorStop(0.0, "#12081f");
-      gradient.addColorStop(0.3, "#5a2de0");
-      gradient.addColorStop(0.6, "#ff4da6");
-      gradient.addColorStop(0.9, "#ccff3d");
+      gradient.addColorStop(0.0, "#242120");
+      gradient.addColorStop(0.035, "#36312f");
+      gradient.addColorStop(0.09, "#839c7a");
+      gradient.addColorStop(0.23, "#9cb793");
+      gradient.addColorStop(0.25, "#769f93");
+      gradient.addColorStop(0.27, "#92b9ad");
+      gradient.addColorStop(0.3, "#9cb793");
+      gradient.addColorStop(0.53, "#cb9168");
+      gradient.addColorStop(0.7, "#e2aa82");
+      gradient.addColorStop(0.87, "#c6685d");
+      gradient.addColorStop(0.91, "#db8177");
+      gradient.addColorStop(0.94, "#a27886");
+      gradient.addColorStop(0.955, "#bc919f");
+      gradient.addColorStop(0.975, "#db8177");
 
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, w, h);
@@ -108,20 +127,70 @@ vec3 rgb(float r, float g, float b) {
     return vec3(r, g, b) / 255.0;
 }
 
+vec3 blend(float x, float a, float b, vec3 from, vec3 to) {
+    return mix(from, to, smoothstep(a, b, x));
+}
+
 vec3 palette(float x) {
-    vec3 ink    = rgb(36.0, 33.0, 32.0);
-    vec3 violet = rgb(203.0, 145.0, 104.0);
-    vec3 pink   = rgb(219.0, 129.0, 119.0);
-    vec3 lime   = rgb(188.0, 145.0, 159.0);
+    vec3 black        = rgb(36.0, 33.0, 32.0);
+    vec3 brightBlack  = rgb(54.0, 49.0, 47.0);
+
+    vec3 green        = rgb(131.0, 156.0, 122.0);
+    vec3 brightGreen  = rgb(156.0, 183.0, 147.0);
+
+    vec3 yellow       = rgb(203.0, 145.0, 104.0);
+    vec3 brightYellow = rgb(226.0, 170.0, 130.0);
+
+    vec3 red           = rgb(198.0, 104.0, 93.0);
+    vec3 brightRed     = rgb(219.0, 129.0, 119.0);
+
+    vec3 cyan          = rgb(118.0, 159.0, 147.0);
+    vec3 brightCyan    = rgb(146.0, 185.0, 173.0);
+    vec3 magenta       = rgb(162.0, 120.0, 134.0);
+    vec3 brightMagenta = rgb(188.0, 145.0, 159.0);
 
     x = clamp(x, 0.0, 1.0);
 
-    vec3 c = ink;
-    c = mix(c, violet, smoothstep(0.18, 0.30, x));
-    c = mix(c, pink,   smoothstep(0.48, 0.58, x));
-    c = mix(c, lime,   smoothstep(0.78, 0.86, x));
+    if (x < 0.020)
+        return blend(x, 0.000, 0.020, black, yellow);
 
-    return c;
+    if (x < 0.065)
+        return blend(x, 0.020, 0.065, yellow, cyan);
+
+    if (x < 0.230)
+        return blend(x, 0.065, 0.230, cyan, brightYellow);
+
+    if (x < 0.245)
+        return blend(x, 0.230, 0.245, brightYellow, green);
+
+    if (x < 0.260)
+        return blend(x, 0.245, 0.260, green, brightGreen);
+
+    if (x < 0.285)
+        return blend(x, 0.260, 0.285, brightMagenta, black);
+
+    if (x < 0.560)
+        return blend(x, 0.285, 0.560, black, yellow);
+
+    if (x < 0.730)
+        return blend(x, 0.560, 0.730, yellow, brightRed);
+
+    if (x < 0.885)
+        return blend(x, 0.730, 0.885, brightRed, red);
+
+    if (x < 0.915)
+        return blend(x, 0.885, 0.915, red, brightMagenta);
+
+    if (x < 0.930)
+        return blend(x, 0.915, 0.930, brightMagenta, magenta);
+
+    if (x < 0.945)
+        return blend(x, 0.930, 0.945, magenta, cyan);
+
+    if (x < 0.965)
+        return blend(x, 0.945, 0.965, cyan, black);
+
+    return brightRed;
 }
 
 vec3 renderScene(vec2 uv) {
@@ -176,7 +245,7 @@ vec3 renderScene(vec2 uv) {
 
     float grain = g1 + g2 + g3 - 1.5;
 
-    color = color * (1.0 + grain * 0.12) + vec3(grain * 0.012);
+    color = color * (1.0 + grain * 0.08) + vec3(grain * 0.009);
 
     return clamp(color, 0.0, 1.0);
 }
@@ -417,9 +486,15 @@ uniform vec2 u_resolution;
 uniform float u_time;
 
 uniform vec2 u_pointer;
+uniform vec2 u_livePointer;
+uniform vec2 u_pointerDirection;
 uniform vec2 u_ambient;
+uniform vec2 u_trace0;
+uniform vec2 u_trace1;
+uniform vec2 u_traceStrengths;
 
 uniform float u_pointerStrength;
+uniform float u_pointerWake;
 uniform float u_ambientStrength;
 
 float hash(vec2 p) {
@@ -453,6 +528,79 @@ float fbm3(vec2 p) {
     }
 
     return value / 0.875;
+}
+
+float directionalWake(
+    vec2 uv,
+    vec2 center,
+    vec2 directionInput,
+    float aspect
+) {
+    vec2 local = (uv - center) * vec2(aspect, 1.0) / 1.5;
+    vec2 direction = normalize(
+        vec2(directionInput.x * aspect, directionInput.y) + vec2(0.00001, 0.0)
+    );
+    vec2 side = vec2(-direction.y, direction.x);
+
+    float along = dot(local, direction);
+    float across = dot(local, side);
+
+    float body = exp(
+        -pow((along + 0.060) / 0.105, 2.0)
+        -pow(across / 0.034, 2.0)
+    );
+    float frontCut = 1.0 - smoothstep(0.005, 0.060, along);
+
+    return body * frontCut;
+}
+
+float traceField(vec2 uv, vec2 center, float aspect) {
+    vec2 local = (uv - center) * vec2(aspect, 1.0) / 1.25;
+    return 1.0 - smoothstep(0.018, 0.105, length(local));
+}
+
+void randomOpticalField(
+    vec2 uv,
+    float aspect,
+    out float mask,
+    out float kind,
+    out float seed,
+    out vec2 center
+) {
+    vec2 gridSize = vec2(clamp(floor(aspect * 2.8), 1.0, 5.0), aspect < 0.8 ? 3.0 : 2.0);
+    vec2 cell = floor(uv * gridSize);
+
+    float cellSeed = hash(cell + vec2(13.7, 5.1));
+    float period = mix(7.0, 13.0, cellSeed);
+    float offset = fract(cellSeed * 53.7) * period;
+    float clock = (u_time + offset) / period;
+    float eventPhase = fract(clock);
+    float eventIndex = floor(clock);
+
+    seed = hash(cell + vec2(eventIndex * 17.17 + 3.1, eventIndex * 31.71 + 8.2));
+
+    vec2 eventPosition = vec2(
+        0.36 + 0.28 * fract(seed * 17.13),
+        0.36 + 0.28 * fract(seed * 39.71)
+    );
+
+    center = (cell + eventPosition) / gridSize;
+
+    vec2 radial = (uv - center) * vec2(aspect, 1.0);
+    float radius = mix(0.070, 0.090, fract(seed * 11.73));
+    float edgeNoise = sin(radial.x * 37.0 + seed * 19.0)
+        * cos(radial.y * 43.0 - seed * 23.0) * 0.004;
+
+    float envelope = smoothstep(0.015, 0.065, eventPhase)
+        * (1.0 - smoothstep(0.22, 0.32, eventPhase));
+
+    mask = envelope * (1.0 - smoothstep(
+        radius - 0.014,
+        radius + 0.018,
+        length(radial) + edgeNoise
+    ));
+
+    kind = floor(fract(seed * 23.17) * 4.0);
 }
 
 float organicPatch(
@@ -503,76 +651,102 @@ void main() {
     float phase = u_time;
     float aspect = u_resolution.x / u_resolution.y;
 
-    float cursorOrton = organicPatch(
-        v_uv, u_pointer, 0.205, phase, aspect
-    ) * u_pointerStrength;
+    float cursorOrton = organicPatch(v_uv, u_pointer, 0.205, phase, aspect) * u_pointerStrength;
+    float cursorBloom = organicPatch(v_uv, u_pointer, 0.275, phase + 3.7, aspect) * u_pointerStrength;
+    float ambientOrton = organicPatch(v_uv, u_ambient, 0.190, phase + 8.2, aspect) * u_ambientStrength;
+    float ambientBloom = organicPatch(v_uv, u_ambient, 0.255, phase + 11.9, aspect) * u_ambientStrength;
 
-    float cursorBloom = organicPatch(
-        v_uv, u_pointer, 0.275, phase + 3.7, aspect
-    ) * u_pointerStrength;
-
-    float ambientOrton = organicPatch(
-        v_uv, u_ambient, 0.190, phase + 8.2, aspect
-    ) * u_ambientStrength;
-
-    float ambientBloom = organicPatch(
-        v_uv, u_ambient, 0.255, phase + 11.9, aspect
-    ) * u_ambientStrength;
+    float wakeMask = directionalWake(v_uv, u_livePointer, u_pointerDirection, aspect) * u_pointerWake;
+    float trace0Mask = traceField(v_uv, u_trace0, aspect) * u_traceStrengths.x;
+    float trace1Mask = traceField(v_uv, u_trace1, aspect) * u_traceStrengths.y;
+    float traceMask = max(trace0Mask, trace1Mask);
 
     float ortonMask = max(cursorOrton, ambientOrton);
     float bloomMask = max(cursorBloom, ambientBloom);
 
     vec2 center = cursorBloom > ambientBloom ? u_pointer : u_ambient;
-    vec2 shift = (v_uv - center) * 0.08 * bloomMask;
-    vec2 lensUV = center + (v_uv - center) * (1.0 - 0.35 * bloomMask);
+    vec2 direction = normalize(
+        vec2(u_pointerDirection.x * aspect, u_pointerDirection.y) + vec2(0.00001, 0.0)
+    );
+    vec2 wakeShift = direction * 0.014 * wakeMask / vec2(aspect, 1.0);
+
+    vec2 traceCenter = trace0Mask > trace1Mask ? u_trace0 : u_trace1;
+    vec2 traceDelta = (v_uv - traceCenter) * vec2(aspect, 1.0);
+    vec2 traceShift = normalize(traceDelta + vec2(0.00001, 0.0))
+        * 0.004 * traceMask / vec2(aspect, 1.0);
+
+    vec2 shift = (v_uv - center) * 0.08 * bloomMask + wakeShift + traceShift;
 
     vec3 sharp = vec3(
-        texture2D(u_scene, lensUV + shift).r,
-        texture2D(u_scene, lensUV).g,
-        texture2D(u_scene, lensUV - shift).b
+        texture2D(u_scene, v_uv + shift).r,
+        texture2D(u_scene, v_uv).g,
+        texture2D(u_scene, v_uv - shift).b
     );
 
-    vec3 ortonLayer = min(
-        soft * 1.12 + vec3(0.010),
-        vec3(1.0)
-    );
+    vec3 ortonLayer = min(soft * 1.12 + vec3(0.010), vec3(1.0));
 
-    vec3 color = mix(
-        sharp,
-        ortonLayer,
-        ortonMask * 0.30
-    );
+    float motionSoftness = max(wakeMask * 0.13, traceMask * 0.055);
+    float motionBloom = wakeMask * 0.085 + traceMask * 0.035;
 
-    color = mix(
-        color,
-        liquid,
-        bloomMask * 0.62
-    );
+    vec3 color = mix(sharp, ortonLayer, max(ortonMask * 0.30, motionSoftness));
+    color = mix(color, liquid, max(bloomMask * 0.62, motionBloom));
 
-    float luminance = dot(
-        color,
-        vec3(0.2126, 0.7152, 0.0722)
-    );
+    float luminance = dot(color, vec3(0.2126, 0.7152, 0.0722));
+    color *= mix(0.09, 1.00, smoothstep(0.12, 0.72, luminance));
 
-    float brightness = smoothstep(0.12, 0.72, luminance);
-
-    float dimFactor = mix(
-        0.09,
-        1.00,
-        brightness
-    );
-
-    color *= dimFactor;
-
-    float hi = smoothstep(
-        0.45,
-        0.85,
-        dot(soft, vec3(0.2126, 0.7152, 0.0722))
-    );
-
-    vec3 glow = soft * hi * vec3(1.0, 0.86, 0.96);
-
+    float hi = smoothstep(0.45, 0.85, dot(soft, vec3(0.2126, 0.7152, 0.0722)));
+    vec3 glow = soft * hi * vec3(1.0, 0.92, 0.82);
     color += glow * (0.9 + 0.8 * bloomMask);
+
+    float opticalMask;
+    float opticalKind;
+    float opticalSeed;
+    vec2 opticalCenter;
+
+    randomOpticalField(
+        v_uv,
+        aspect,
+        opticalMask,
+        opticalKind,
+        opticalSeed,
+        opticalCenter
+    );
+
+    if (opticalMask > 0.001) {
+        vec2 opticalRadial = (v_uv - opticalCenter) * vec2(aspect, 1.0);
+        float opticalDistance = length(opticalRadial);
+        vec2 opticalDirection = normalize(opticalRadial + vec2(0.00001, 0.0));
+        float opticalPhase = opticalSeed * 6.2831853;
+
+        if (opticalKind < 1.0) {
+            float ripple = sin(opticalDistance * 185.0 - u_time * 1.7 + opticalPhase);
+            vec2 refractOffset = opticalDirection * ripple * 0.010 * opticalMask;
+            vec3 refracted = texture2D(u_scene, v_uv + refractOffset / vec2(aspect, 1.0)).rgb;
+            color = mix(color, refracted, opticalMask * 0.88);
+        } else if (opticalKind < 2.0) {
+            float split = (0.003 + opticalDistance * 0.025) * opticalMask;
+            vec2 prismOffset = opticalDirection * split / vec2(aspect, 1.0);
+            vec3 prism = vec3(
+                texture2D(u_scene, v_uv + prismOffset).r,
+                color.g,
+                texture2D(u_scene, v_uv - prismOffset).b
+            );
+            color = mix(color, prism, opticalMask * 0.92);
+        } else if (opticalKind < 3.0) {
+            float rings = pow(max(0.0, sin(opticalDistance * 205.0 + opticalPhase)), 14.0);
+            float angle = atan(opticalRadial.y, opticalRadial.x);
+            float spikes = pow(abs(cos(angle * 4.0 + opticalPhase)), 24.0)
+                * exp(-opticalDistance * 13.0);
+            vec3 spectrum = 0.5 + 0.5 * cos(
+                vec3(0.0, 2.0943951, 4.1887902) + opticalPhase
+            );
+            color += spectrum * (rings * 0.17 + spikes * 0.075) * opticalMask;
+        } else {
+            vec3 opticalSoft = mix(soft, liquid, 0.58);
+            color = mix(color, opticalSoft, opticalMask * 0.72);
+            color += glow * opticalMask * 0.55;
+        }
+    }
 
     gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
@@ -598,19 +772,27 @@ void main() {
     return shader;
   }
 
-  function makeProgram(fragmentSource) {
-    const vertex = compile(gl.VERTEX_SHADER, vertexSource);
-    const fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
+  const vertexShader = compile(gl.VERTEX_SHADER, vertexSource);
 
-    if (!vertex || !fragment) return null;
+  if (!vertexShader) {
+    canvas.remove();
+    return;
+  }
+
+  function makeProgram(fragmentSource) {
+    const fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
+    if (!fragment) return null;
 
     const program = gl.createProgram();
+    if (!program) {
+      gl.deleteShader(fragment);
+      return null;
+    }
 
-    gl.attachShader(program, vertex);
+    gl.attachShader(program, vertexShader);
     gl.attachShader(program, fragment);
+    gl.bindAttribLocation(program, 0, "position");
     gl.linkProgram(program);
-
-    gl.deleteShader(vertex);
     gl.deleteShader(fragment);
 
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
@@ -625,6 +807,7 @@ void main() {
   const sceneProgram = makeProgram(sceneSource);
   const blurProgram = makeProgram(blurSource);
   const compositeProgram = makeProgram(compositeSource);
+  gl.deleteShader(vertexShader);
 
   if (!sceneProgram || !blurProgram || !compositeProgram) {
     canvas.remove();
@@ -643,16 +826,11 @@ void main() {
 
   gl.disable(gl.DEPTH_TEST);
   gl.disable(gl.BLEND);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
   function bindQuad(program) {
     gl.useProgram(program);
-
-    const position = gl.getAttribLocation(program, "position");
-
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.enableVertexAttribArray(position);
-
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
   }
 
   function makeTarget(width, height) {
@@ -695,6 +873,8 @@ void main() {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
     if (!complete) {
+      gl.deleteFramebuffer(framebuffer);
+      gl.deleteTexture(texture);
       throw new Error("Unable to create a WebGL render target.");
     }
 
@@ -730,8 +910,19 @@ void main() {
   const interaction = {
     pointer: [0.5, 0.5],
     pointerClient: [0, 0],
+    pointerDirection: [1, 0],
+    pointerWake: 0,
     pointerInside: false,
     lastPointerMove: -Infinity,
+    lastPointerSample: 0,
+    lastTraceAt: -Infinity,
+    lastTraceClient: [0, 0],
+    lastTracePosition: [0.5, 0.5],
+    traces: [
+      { position: [0.5, 0.5], start: -Infinity },
+      { position: [0.5, 0.5], start: -Infinity },
+    ],
+    traceStrengths: [0, 0],
 
     pointerTriggered: false,
     pointerPatch: [0.5, 0.5],
@@ -776,7 +967,63 @@ void main() {
     const dx = event.clientX - interaction.pointerClient[0];
     const dy = event.clientY - interaction.pointerClient[1];
 
-    const moved = entering || dx * dx + dy * dy > 16;
+    const moved = entering || dx * dx + dy * dy > 1;
+
+    if (!entering && dx * dx + dy * dy > 1) {
+      const sampleDelta = Math.max(
+        0.008,
+        (now - interaction.lastPointerSample) / 1000,
+      );
+      const directionX = dx / Math.max(1, innerWidth);
+      const directionY = -dy / Math.max(1, innerHeight);
+      const directionLength = Math.hypot(directionX, directionY);
+
+      if (directionLength > 0.00001) {
+        const nextX = directionX / directionLength;
+        const nextY = directionY / directionLength;
+        const blend = 0.42;
+        const blendedX = interaction.pointerDirection[0] * (1 - blend) + nextX * blend;
+        const blendedY = interaction.pointerDirection[1] * (1 - blend) + nextY * blend;
+        const blendedLength = Math.hypot(blendedX, blendedY) || 1;
+
+        interaction.pointerDirection[0] = blendedX / blendedLength;
+        interaction.pointerDirection[1] = blendedY / blendedLength;
+      }
+
+      const speed = Math.hypot(dx, dy)
+        / Math.max(1, Math.min(innerWidth, innerHeight))
+        / sampleDelta;
+      const wakeStrength = 0.08 + 0.62 * smooth01((speed - 0.025) / 0.65);
+
+      interaction.pointerWake = Math.max(interaction.pointerWake, wakeStrength);
+
+    }
+
+    if (entering) {
+      interaction.lastTraceClient[0] = event.clientX;
+      interaction.lastTraceClient[1] = event.clientY;
+      interaction.lastTracePosition[0] = x;
+      interaction.lastTracePosition[1] = y;
+      interaction.lastTraceAt = -Infinity;
+    } else {
+      const traceDx = event.clientX - interaction.lastTraceClient[0];
+      const traceDy = event.clientY - interaction.lastTraceClient[1];
+
+      if (
+        traceDx * traceDx + traceDy * traceDy > 52 * 52 &&
+        now - interaction.lastTraceAt > 95
+      ) {
+        interaction.traces[1].position = interaction.traces[0].position.slice();
+        interaction.traces[1].start = interaction.traces[0].start;
+        interaction.traces[0].position = interaction.lastTracePosition.slice();
+        interaction.traces[0].start = now;
+        interaction.lastTraceAt = now;
+        interaction.lastTraceClient[0] = event.clientX;
+        interaction.lastTraceClient[1] = event.clientY;
+        interaction.lastTracePosition[0] = x;
+        interaction.lastTracePosition[1] = y;
+      }
+    }
 
     interaction.pointer[0] = x;
     interaction.pointer[1] = y;
@@ -785,13 +1032,14 @@ void main() {
 
     interaction.pointerClient[0] = event.clientX;
     interaction.pointerClient[1] = event.clientY;
+    interaction.lastPointerSample = now;
 
     if (moved) {
       interaction.lastPointerMove = now;
       interaction.pointerTriggered = false;
     }
 
-    if (reducedMotion) {
+    if (reducedMotion && !staticMode) {
       draw(now);
     }
   }
@@ -823,6 +1071,15 @@ void main() {
     );
 
     interaction.lastFrame = now;
+
+    interaction.pointerWake *= Math.exp(-delta * 2.6);
+
+    for (let i = 0; i < interaction.traces.length; i++) {
+      const age = (now - interaction.traces[i].start) / 1000;
+      interaction.traceStrengths[i] = age >= 1.8
+        ? 0
+        : 0.18 * (1 - smooth01(age / 1.8));
+    }
 
     const dwell = interaction.pointerInside
       ? (now - interaction.lastPointerMove) / 1000
@@ -960,7 +1217,9 @@ void main() {
         SCENE_STATE_KEY,
         JSON.stringify({
           seed: sceneSeed,
-          elapsed: Math.max(0, (performance.now() - start) / 1000),
+          elapsed: staticMode
+            ? sceneState.elapsed
+            : Math.max(0, (performance.now() - start) / 1000),
           savedAt: Date.now(),
         }),
       );
@@ -992,18 +1251,24 @@ void main() {
     resolution: gl.getUniformLocation(compositeProgram, "u_resolution"),
     time: gl.getUniformLocation(compositeProgram, "u_time"),
     pointer: gl.getUniformLocation(compositeProgram, "u_pointer"),
+    livePointer: gl.getUniformLocation(compositeProgram, "u_livePointer"),
+    pointerDirection: gl.getUniformLocation(compositeProgram, "u_pointerDirection"),
     ambient: gl.getUniformLocation(compositeProgram, "u_ambient"),
-
-    pointerStrength: gl.getUniformLocation(
-      compositeProgram,
-      "u_pointerStrength",
-    ),
-
-    ambientStrength: gl.getUniformLocation(
-      compositeProgram,
-      "u_ambientStrength",
-    ),
+    trace0: gl.getUniformLocation(compositeProgram, "u_trace0"),
+    trace1: gl.getUniformLocation(compositeProgram, "u_trace1"),
+    traceStrengths: gl.getUniformLocation(compositeProgram, "u_traceStrengths"),
+    pointerStrength: gl.getUniformLocation(compositeProgram, "u_pointerStrength"),
+    pointerWake: gl.getUniformLocation(compositeProgram, "u_pointerWake"),
+    ambientStrength: gl.getUniformLocation(compositeProgram, "u_ambientStrength"),
   };
+
+  gl.useProgram(blurProgram);
+  gl.uniform1i(blurUniforms.source, 0);
+
+  gl.useProgram(compositeProgram);
+  gl.uniform1i(compositeUniforms.scene, 0);
+  gl.uniform1i(compositeUniforms.orton, 1);
+  gl.uniform1i(compositeUniforms.bloom, 2);
 
   function blur(source, target, radius, mode, time) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer);
@@ -1015,7 +1280,6 @@ void main() {
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, source.texture);
 
-    gl.uniform1i(blurUniforms.source, 0);
     gl.uniform2f(blurUniforms.resolution, width, height);
     gl.uniform1f(blurUniforms.radius, radius);
     gl.uniform1f(blurUniforms.mode, mode);
@@ -1054,15 +1318,12 @@ void main() {
 
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, sceneTarget.texture);
-    gl.uniform1i(compositeUniforms.scene, 0);
 
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, ortonTarget.texture);
-    gl.uniform1i(compositeUniforms.orton, 1);
 
     gl.activeTexture(gl.TEXTURE2);
     gl.bindTexture(gl.TEXTURE_2D, bloomTarget.texture);
-    gl.uniform1i(compositeUniforms.bloom, 2);
 
     gl.uniform2f(compositeUniforms.resolution, width, height);
 
@@ -1077,14 +1338,49 @@ void main() {
     );
 
     gl.uniform2f(
+      compositeUniforms.livePointer,
+      interaction.pointer[0],
+      interaction.pointer[1],
+    );
+
+    gl.uniform2f(
+      compositeUniforms.pointerDirection,
+      interaction.pointerDirection[0],
+      interaction.pointerDirection[1],
+    );
+
+    gl.uniform2f(
       compositeUniforms.ambient,
       interaction.ambient[0],
       interaction.ambient[1],
     );
 
+    gl.uniform2f(
+      compositeUniforms.trace0,
+      interaction.traces[0].position[0],
+      interaction.traces[0].position[1],
+    );
+
+    gl.uniform2f(
+      compositeUniforms.trace1,
+      interaction.traces[1].position[0],
+      interaction.traces[1].position[1],
+    );
+
+    gl.uniform2f(
+      compositeUniforms.traceStrengths,
+      interaction.traceStrengths[0],
+      interaction.traceStrengths[1],
+    );
+
     gl.uniform1f(
       compositeUniforms.pointerStrength,
       interaction.pointerStrength,
+    );
+
+    gl.uniform1f(
+      compositeUniforms.pointerWake,
+      interaction.pointerWake,
     );
 
     gl.uniform1f(
@@ -1096,10 +1392,14 @@ void main() {
   }
 
   function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 1.25);
+    const dpr = renderDpr();
+    const nextWidth = Math.max(1, Math.floor(innerWidth * dpr));
+    const nextHeight = Math.max(1, Math.floor(innerHeight * dpr));
 
-    width = Math.max(1, Math.floor(innerWidth * dpr));
-    height = Math.max(1, Math.floor(innerHeight * dpr));
+    if (nextWidth === width && nextHeight === height) return;
+
+    width = nextWidth;
+    height = nextHeight;
 
     halfWidth = Math.max(1, Math.floor(width * 0.5));
     halfHeight = Math.max(1, Math.floor(height * 0.5));
@@ -1131,7 +1431,7 @@ void main() {
   }
 
   function animate(now) {
-    if (now - lastRender >= 1000 / 30) {
+    if (now - lastRender >= frameInterval) {
       draw(now);
       lastRender = now;
     }
@@ -1145,14 +1445,13 @@ void main() {
     if (document.hidden) {
       hiddenAt = performance.now();
       cancelAnimationFrame(frame);
-    } else if (!reducedMotion) {
-      start += performance.now() - hiddenAt;
-
-      interaction.lastFrame = performance.now();
+    } else if (!reducedMotion && !staticMode) {
+      const now = performance.now();
+      start += now - hiddenAt;
+      interaction.lastFrame = now;
       lastRender = 0;
-
       frame = requestAnimationFrame(animate);
-    } else {
+    } else if (!staticMode) {
       draw(performance.now());
     }
   });
@@ -1162,10 +1461,12 @@ void main() {
 
     cancelAnimationFrame(frame);
 
-    if (!reducedMotion && !document.hidden) {
-      interaction.lastFrame = performance.now();
-      lastRender = 0;
+    if (staticMode) return;
 
+    if (!reducedMotion && !document.hidden) {
+      const now = performance.now();
+      interaction.lastFrame = now;
+      lastRender = 0;
       frame = requestAnimationFrame(animate);
     } else {
       draw(performance.now());
@@ -1185,7 +1486,7 @@ void main() {
 
   resize();
 
-  if (!reducedMotion) {
+  if (!reducedMotion && !staticMode) {
     frame = requestAnimationFrame(animate);
   }
 })();

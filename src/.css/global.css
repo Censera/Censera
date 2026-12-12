@@ -99,7 +99,7 @@ body {
 }
 
 #bo7yra-bg.is-ready {
-    opacity: .06;
+    opacity: 0.04;
 }
 
 body > :not(#bo7yra-bg) {
