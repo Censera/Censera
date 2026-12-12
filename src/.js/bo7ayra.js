@@ -28,15 +28,15 @@
       ctx.clearRect(0, 0, w, h);
 
       const gradient = ctx.createLinearGradient(0, 0, w, h);
-      gradient.addColorStop(0.00, "#242120");
+      gradient.addColorStop(0.0, "#242120");
       gradient.addColorStop(0.035, "#36312f");
       gradient.addColorStop(0.09, "#839c7a");
       gradient.addColorStop(0.23, "#9cb793");
       gradient.addColorStop(0.25, "#769f93");
       gradient.addColorStop(0.27, "#92b9ad");
-      gradient.addColorStop(0.30, "#9cb793");
+      gradient.addColorStop(0.3, "#9cb793");
       gradient.addColorStop(0.53, "#cb9168");
-      gradient.addColorStop(0.70, "#e2aa82");
+      gradient.addColorStop(0.7, "#e2aa82");
       gradient.addColorStop(0.87, "#c6685d");
       gradient.addColorStop(0.91, "#db8177");
       gradient.addColorStop(0.94, "#a27886");
@@ -599,9 +599,9 @@ void main() {
         color,
         vec3(0.2126, 0.7152, 0.0722)
     );
-    
+
     float brightness = smoothstep(0.12, 0.72, luminance);
-    
+
     float dimFactor = mix(
         0.09,
         1.00,
@@ -672,15 +672,8 @@ void main() {
 
   gl.bufferData(
     gl.ARRAY_BUFFER,
-    new Float32Array([
-      -1, -1,
-       1, -1,
-      -1,  1,
-      -1,  1,
-       1, -1,
-       1,  1,
-    ]),
-    gl.STATIC_DRAW
+    new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+    gl.STATIC_DRAW,
   );
 
   gl.disable(gl.DEPTH_TEST);
@@ -694,14 +687,7 @@ void main() {
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.enableVertexAttribArray(position);
 
-    gl.vertexAttribPointer(
-      position,
-      2,
-      gl.FLOAT,
-      false,
-      0,
-      0
-    );
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
   }
 
   function makeTarget(width, height) {
@@ -723,7 +709,7 @@ void main() {
       0,
       gl.RGBA,
       gl.UNSIGNED_BYTE,
-      null
+      null,
     );
 
     const framebuffer = gl.createFramebuffer();
@@ -735,7 +721,7 @@ void main() {
       gl.COLOR_ATTACHMENT0,
       gl.TEXTURE_2D,
       texture,
-      0
+      0,
     );
 
     const complete =
@@ -813,15 +799,10 @@ void main() {
   function setPointer(event) {
     if (event.pointerType === "touch") return;
 
-    const x = Math.max(
-      0,
-      Math.min(1, event.clientX / Math.max(1, innerWidth))
-    );
+    const x = Math.max(0, Math.min(1, event.clientX / Math.max(1, innerWidth)));
 
-    const y = 1 - Math.max(
-      0,
-      Math.min(1, event.clientY / Math.max(1, innerHeight))
-    );
+    const y =
+      1 - Math.max(0, Math.min(1, event.clientY / Math.max(1, innerHeight)));
 
     const now = performance.now();
 
@@ -850,17 +831,9 @@ void main() {
     }
   }
 
-  window.addEventListener(
-    "pointermove",
-    setPointer,
-    { passive: true }
-  );
+  window.addEventListener("pointermove", setPointer, { passive: true });
 
-  window.addEventListener(
-    "pointerdown",
-    setPointer,
-    { passive: true }
-  );
+  window.addEventListener("pointerdown", setPointer, { passive: true });
 
   window.addEventListener(
     "mouseout",
@@ -870,7 +843,7 @@ void main() {
         interaction.nextAmbient = performance.now() + 1200;
       }
     },
-    { passive: true }
+    { passive: true },
   );
 
   window.addEventListener("blur", () => {
@@ -881,7 +854,7 @@ void main() {
   function updateInteraction(now) {
     const delta = Math.min(
       0.1,
-      Math.max(0.001, (now - interaction.lastFrame) / 1000)
+      Math.max(0.001, (now - interaction.lastFrame) / 1000),
     );
 
     interaction.lastFrame = now;
@@ -910,23 +883,16 @@ void main() {
     if (interaction.pointerPatchActive) {
       const age = (now - interaction.pointerPatchStart) / 1000;
 
-      const fadeIn = smooth01(
-        age / interaction.pointerFadeIn
-      );
+      const fadeIn = smooth01(age / interaction.pointerFadeIn);
 
-      const fadeOutStart =
-        interaction.pointerFadeIn + interaction.pointerHold;
+      const fadeOutStart = interaction.pointerFadeIn + interaction.pointerHold;
 
       const fadeOut =
-        1 - smooth01(
-          (age - fadeOutStart) / interaction.pointerFadeOut
-        );
+        1 - smooth01((age - fadeOutStart) / interaction.pointerFadeOut);
 
       interaction.pointerStrength = fadeIn * fadeOut;
 
-      if (
-        age >= fadeOutStart + interaction.pointerFadeOut
-      ) {
+      if (age >= fadeOutStart + interaction.pointerFadeOut) {
         interaction.pointerPatchActive = false;
         interaction.pointerStrength = 0;
       }
@@ -934,14 +900,8 @@ void main() {
       interaction.pointerStrength = 0;
     }
 
-    if (
-      !interaction.pointerInside &&
-      !interaction.pointerPatchActive
-    ) {
-      if (
-        !interaction.ambientActive &&
-        now >= interaction.nextAmbient
-      ) {
+    if (!interaction.pointerInside && !interaction.pointerPatchActive) {
+      if (!interaction.ambientActive && now >= interaction.nextAmbient) {
         interaction.ambient[0] = 0.14 + Math.random() * 0.72;
         interaction.ambient[1] = 0.16 + Math.random() * 0.68;
 
@@ -952,36 +912,28 @@ void main() {
       if (interaction.ambientActive) {
         const age = (now - interaction.ambientStart) / 1000;
 
-        const fadeIn = smooth01(
-          age / interaction.ambientFadeIn
-        );
+        const fadeIn = smooth01(age / interaction.ambientFadeIn);
 
         const fadeOutStart =
           interaction.ambientFadeIn + interaction.ambientHold;
 
         const fadeOut =
-          1 - smooth01(
-            (age - fadeOutStart) / interaction.ambientFadeOut
-          );
+          1 - smooth01((age - fadeOutStart) / interaction.ambientFadeOut);
 
         interaction.ambientStrength = fadeIn * fadeOut;
 
-        if (
-          age >= fadeOutStart + interaction.ambientFadeOut
-        ) {
+        if (age >= fadeOutStart + interaction.ambientFadeOut) {
           interaction.ambientActive = false;
           interaction.ambientStrength = 0;
 
-          interaction.nextAmbient =
-            now + 6500 + Math.random() * 7000;
+          interaction.nextAmbient = now + 6500 + Math.random() * 7000;
         }
       } else {
         interaction.ambientStrength = 0;
       }
     } else if (interaction.pointerInside) {
       interaction.ambientStrength +=
-        (0 - interaction.ambientStrength) *
-        Math.min(1, delta * 1.4);
+        (0 - interaction.ambientStrength) * Math.min(1, delta * 1.4);
 
       if (interaction.ambientStrength < 0.002) {
         interaction.ambientActive = false;
@@ -989,10 +941,71 @@ void main() {
     }
   }
 
-  const sceneSeed = [
-    Math.random() * 64.0,
-    Math.random() * 64.0,
-  ];
+  const SCENE_STATE_KEY = "bo7yra:scene";
+
+  function loadSceneState() {
+    const create = () => ({
+      seed: [Math.random() * 64.0, Math.random() * 64.0],
+      elapsed: 0,
+    });
+
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(SCENE_STATE_KEY));
+
+      if (
+        Array.isArray(saved?.seed) &&
+        saved.seed.length === 2 &&
+        saved.seed.every(Number.isFinite) &&
+        Number.isFinite(saved.elapsed) &&
+        Number.isFinite(saved.savedAt)
+      ) {
+        return {
+          seed: saved.seed,
+          elapsed: Math.max(
+            0,
+            saved.elapsed + (Date.now() - saved.savedAt) / 1000,
+          ),
+        };
+      }
+
+      const state = create();
+
+      sessionStorage.setItem(
+        SCENE_STATE_KEY,
+        JSON.stringify({
+          ...state,
+          savedAt: Date.now(),
+        }),
+      );
+
+      return state;
+    } catch {
+      return create();
+    }
+  }
+
+  const sceneState = loadSceneState();
+  const sceneSeed = sceneState.seed;
+
+  // Resume the same scene timeline after a same-tab page navigation.
+  start = performance.now() - sceneState.elapsed * 1000;
+
+  function saveSceneState() {
+    try {
+      sessionStorage.setItem(
+        SCENE_STATE_KEY,
+        JSON.stringify({
+          seed: sceneSeed,
+          elapsed: Math.max(0, (performance.now() - start) / 1000),
+          savedAt: Date.now(),
+        }),
+      );
+    } catch (error) {
+      console.warn("Lake state:", error);
+    }
+  }
+
+  window.addEventListener("pagehide", saveSceneState);
 
   const sceneUniforms = {
     resolution: gl.getUniformLocation(sceneProgram, "u_resolution"),
@@ -1019,12 +1032,12 @@ void main() {
 
     pointerStrength: gl.getUniformLocation(
       compositeProgram,
-      "u_pointerStrength"
+      "u_pointerStrength",
     ),
 
     ambientStrength: gl.getUniformLocation(
       compositeProgram,
-      "u_ambientStrength"
+      "u_ambientStrength",
     ),
   };
 
@@ -1050,9 +1063,7 @@ void main() {
   function draw(now) {
     if (!sceneTarget || !ortonTarget || !bloomTarget) return;
 
-    const elapsed = reducedMotion
-      ? 0.0
-      : (now - start) / 1000.0;
+    const elapsed = reducedMotion ? 0.0 : (now - start) / 1000.0;
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, sceneTarget.framebuffer);
 
@@ -1060,22 +1071,11 @@ void main() {
 
     bindQuad(sceneProgram);
 
-    gl.uniform2f(
-      sceneUniforms.resolution,
-      width,
-      height
-    );
+    gl.uniform2f(sceneUniforms.resolution, width, height);
 
-    gl.uniform1f(
-      sceneUniforms.time,
-      elapsed
-    );
+    gl.uniform1f(sceneUniforms.time, elapsed);
 
-    gl.uniform2f(
-      sceneUniforms.seed,
-      sceneSeed[0],
-      sceneSeed[1]
-    );
+    gl.uniform2f(sceneUniforms.seed, sceneSeed[0], sceneSeed[1]);
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
@@ -1100,39 +1100,32 @@ void main() {
     gl.bindTexture(gl.TEXTURE_2D, bloomTarget.texture);
     gl.uniform1i(compositeUniforms.bloom, 2);
 
-    gl.uniform2f(
-      compositeUniforms.resolution,
-      width,
-      height
-    );
+    gl.uniform2f(compositeUniforms.resolution, width, height);
 
-    gl.uniform1f(
-      compositeUniforms.time,
-      elapsed
-    );
+    gl.uniform1f(compositeUniforms.time, elapsed);
 
     updateInteraction(now);
 
     gl.uniform2f(
       compositeUniforms.pointer,
       interaction.pointerPatch[0],
-      interaction.pointerPatch[1]
+      interaction.pointerPatch[1],
     );
 
     gl.uniform2f(
       compositeUniforms.ambient,
       interaction.ambient[0],
-      interaction.ambient[1]
+      interaction.ambient[1],
     );
 
     gl.uniform1f(
       compositeUniforms.pointerStrength,
-      interaction.pointerStrength
+      interaction.pointerStrength,
     );
 
     gl.uniform1f(
       compositeUniforms.ambientStrength,
-      interaction.ambientStrength
+      interaction.ambientStrength,
     );
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
@@ -1181,11 +1174,7 @@ void main() {
     frame = requestAnimationFrame(animate);
   }
 
-  addEventListener(
-    "resize",
-    resize,
-    { passive: true }
-  );
+  addEventListener("resize", resize, { passive: true });
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
@@ -1226,7 +1215,7 @@ void main() {
       cancelAnimationFrame(frame);
       canvas.remove();
     },
-    { once: true }
+    { once: true },
   );
 
   resize();
