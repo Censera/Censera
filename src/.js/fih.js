@@ -15,8 +15,10 @@ const MODEL_DIR = "/.3d/";
 
 const ROTATION_SPEED = 4.75;
 const MODEL_SIZE = 1.8;
-const VIEW_FILL = 0.6;
+const VIEW_FILL_LANDSCAPE = 0.6;
+const VIEW_FILL_PORTRAIT = 0.92;
 const PIXEL_SCALE = 0.3;
+const MIN_RENDER_SHORT_SIDE = 150;
 const MODEL_OFFSET = new THREE.Vector3(0, 0, 0);
 
 const isFihPage = document.body.id === "fih";
@@ -166,9 +168,14 @@ function resize() {
   const width = window.innerWidth;
   const height = window.innerHeight;
 
+  const scale = Math.min(
+    1,
+    Math.max(PIXEL_SCALE, MIN_RENDER_SHORT_SIDE / Math.min(width, height)),
+  );
+
   renderer.setSize(
-    Math.max(1, Math.round(width * PIXEL_SCALE)),
-    Math.max(1, Math.round(height * PIXEL_SCALE)),
+    Math.max(1, Math.round(width * scale)),
+    Math.max(1, Math.round(height * scale)),
     false,
   );
 
@@ -180,9 +187,11 @@ function resize() {
     const verticalFov = Math.tan(halfFov);
     const horizontalFov = verticalFov * camera.aspect;
 
+    const fill =
+      camera.aspect < 1 ? VIEW_FILL_PORTRAIT : VIEW_FILL_LANDSCAPE;
+
     const distance =
-      Math.max(verticalHalf / verticalFov, radialHalf / horizontalFov) /
-      VIEW_FILL;
+      Math.max(verticalHalf / verticalFov, radialHalf / horizontalFov) / fill;
 
     camera.position.set(target.x + distance, target.y, target.z);
     camera.lookAt(target);
