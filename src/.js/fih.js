@@ -19,25 +19,39 @@ const VIEW_FILL = 0.6;
 const PIXEL_SCALE = 0.3;
 const MODEL_OFFSET = new THREE.Vector3(0, 0, 0);
 
-const mount =
-  document.querySelector("#fih") ||
-  Object.assign(document.createElement("div"), { id: "fih" });
+const isFihPage = document.body.id === "fih";
+
+const mount = isFihPage
+  ? document.body
+  : Object.assign(document.createElement("div"), {
+      id: "fih-overlay",
+    });
 
 if (!mount.isConnected) document.body.appendChild(mount);
 
-mount.style.cssText = `
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: 50vw;
-  height: 50vh;
-  transform: translate(-50%, -50%);
-  z-index: 999999;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  overflow: hidden;
-`;
+mount.style.cssText = isFihPage
+  ? `
+      position: fixed;
+      inset: 0;
+      width: 80vw;
+      height: 80vh;
+      margin: auto;
+      z-index: 0;
+      background: transparent;
+      pointer-events: none;
+    `
+  : `
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 50vw;
+      height: 50vh;
+      transform: translate(-50%, -50%);
+      z-index: 999999;
+      pointer-events: none;
+      background: transparent;
+    `;
+
 const scene = new THREE.Scene();
 
 const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
@@ -54,11 +68,9 @@ renderer.setClearColor(0x000000, 0);
 renderer.setPixelRatio(1);
 
 renderer.domElement.style.cssText = `
-    position: absolute;
-    inset: 0;
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
 `;
 
 mount.appendChild(renderer.domElement);

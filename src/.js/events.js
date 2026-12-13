@@ -35,7 +35,7 @@
       },
       {
           name: "fih",
-          chance: 1,
+          chance: .01,
 
           start() {
               const script = document.createElement("script");
