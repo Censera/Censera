@@ -1,6 +1,15 @@
-import * as THREE from "three";
-import { MTLLoader } from "three/addons/loaders/MTLLoader.js";
-import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+import * as THREE from "https://esm.sh/three@0.180.0";
+import { MTLLoader } from "https://esm.sh/three@0.180.0/examples/jsm/loaders/MTLLoader.js";
+import { OBJLoader } from "https://esm.sh/three@0.180.0/examples/jsm/loaders/OBJLoader.js";
+
+if (window.__fihInitialized) throw new Error("[fih] Already initialized");
+
+window.__fihInitialized = true;
+
+loadfih().catch((error) => {
+  window.__fihInitialized = false;
+  console.error("[fih]", error);
+});
 
 const MODEL_DIR = "/.3d/";
 
@@ -10,12 +19,25 @@ const VIEW_FILL = 0.6;
 const PIXEL_SCALE = 0.3;
 const MODEL_OFFSET = new THREE.Vector3(0, 0, 0);
 
-const mount = document.querySelector("#fih");
+const mount =
+  document.querySelector("#fih") ||
+  Object.assign(document.createElement("div"), { id: "fih" });
 
-if (!mount) {
-  throw new Error("[fih] Missing #fih element");
-}
+if (!mount.isConnected) document.body.appendChild(mount);
 
+mount.style.cssText = `
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 50vw;
+  height: 50vh;
+  transform: translate(-50%, -50%);
+  z-index: 999999;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+`;
 const scene = new THREE.Scene();
 
 const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
@@ -30,6 +52,14 @@ const renderer = new THREE.WebGLRenderer({
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.setClearColor(0x000000, 0);
 renderer.setPixelRatio(1);
+
+renderer.domElement.style.cssText = `
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+`;
 
 mount.appendChild(renderer.domElement);
 
@@ -121,15 +151,14 @@ function configureModel(model) {
 }
 
 function resize() {
-  const { width, height } = mount.getBoundingClientRect();
+  const width = window.innerWidth;
+  const height = window.innerHeight;
 
-  if (!width || !height) return;
-
-  const renderWidth = Math.max(1, Math.round(width * PIXEL_SCALE));
-
-  const renderHeight = Math.max(1, Math.round(height * PIXEL_SCALE));
-
-  renderer.setSize(renderWidth, renderHeight, false);
+  renderer.setSize(
+    Math.max(1, Math.round(width * PIXEL_SCALE)),
+    Math.max(1, Math.round(height * PIXEL_SCALE)),
+    false,
+  );
 
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
@@ -144,13 +173,11 @@ function resize() {
       VIEW_FILL;
 
     camera.position.set(target.x + distance, target.y, target.z);
-
     camera.lookAt(target);
   }
 
   renderer.render(scene, camera);
 }
-
 async function loadfih() {
   const materialLoader = new MTLLoader();
   materialLoader.setPath(MODEL_DIR);

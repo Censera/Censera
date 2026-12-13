@@ -105,3 +105,4 @@ try {
 } catch {}
 
 import("/.js/chtasaba.js");
+import("./events.js");
