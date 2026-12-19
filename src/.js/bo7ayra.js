@@ -17,9 +17,9 @@
   document.body.prepend(canvas);
 
   function revealCanvas() {
-      requestAnimationFrame(() => {
-          canvas.classList.add("is-ready");
-      });
+    requestAnimationFrame(() => {
+      canvas.classList.add("is-ready");
+    });
   }
 
   const gl = canvas.getContext("webgl", {
@@ -982,21 +982,23 @@ void main() {
         const nextX = directionX / directionLength;
         const nextY = directionY / directionLength;
         const blend = 0.42;
-        const blendedX = interaction.pointerDirection[0] * (1 - blend) + nextX * blend;
-        const blendedY = interaction.pointerDirection[1] * (1 - blend) + nextY * blend;
+        const blendedX =
+          interaction.pointerDirection[0] * (1 - blend) + nextX * blend;
+        const blendedY =
+          interaction.pointerDirection[1] * (1 - blend) + nextY * blend;
         const blendedLength = Math.hypot(blendedX, blendedY) || 1;
 
         interaction.pointerDirection[0] = blendedX / blendedLength;
         interaction.pointerDirection[1] = blendedY / blendedLength;
       }
 
-      const speed = Math.hypot(dx, dy)
-        / Math.max(1, Math.min(innerWidth, innerHeight))
-        / sampleDelta;
+      const speed =
+        Math.hypot(dx, dy) /
+        Math.max(1, Math.min(innerWidth, innerHeight)) /
+        sampleDelta;
       const wakeStrength = 0.08 + 0.62 * smooth01((speed - 0.025) / 0.65);
 
       interaction.pointerWake = Math.max(interaction.pointerWake, wakeStrength);
-
     }
 
     if (entering) {
@@ -1076,9 +1078,8 @@ void main() {
 
     for (let i = 0; i < interaction.traces.length; i++) {
       const age = (now - interaction.traces[i].start) / 1000;
-      interaction.traceStrengths[i] = age >= 1.8
-        ? 0
-        : 0.18 * (1 - smooth01(age / 1.8));
+      interaction.traceStrengths[i] =
+        age >= 1.8 ? 0 : 0.18 * (1 - smooth01(age / 1.8));
     }
 
     const dwell = interaction.pointerInside
@@ -1252,14 +1253,23 @@ void main() {
     time: gl.getUniformLocation(compositeProgram, "u_time"),
     pointer: gl.getUniformLocation(compositeProgram, "u_pointer"),
     livePointer: gl.getUniformLocation(compositeProgram, "u_livePointer"),
-    pointerDirection: gl.getUniformLocation(compositeProgram, "u_pointerDirection"),
+    pointerDirection: gl.getUniformLocation(
+      compositeProgram,
+      "u_pointerDirection",
+    ),
     ambient: gl.getUniformLocation(compositeProgram, "u_ambient"),
     trace0: gl.getUniformLocation(compositeProgram, "u_trace0"),
     trace1: gl.getUniformLocation(compositeProgram, "u_trace1"),
     traceStrengths: gl.getUniformLocation(compositeProgram, "u_traceStrengths"),
-    pointerStrength: gl.getUniformLocation(compositeProgram, "u_pointerStrength"),
+    pointerStrength: gl.getUniformLocation(
+      compositeProgram,
+      "u_pointerStrength",
+    ),
     pointerWake: gl.getUniformLocation(compositeProgram, "u_pointerWake"),
-    ambientStrength: gl.getUniformLocation(compositeProgram, "u_ambientStrength"),
+    ambientStrength: gl.getUniformLocation(
+      compositeProgram,
+      "u_ambientStrength",
+    ),
   };
 
   gl.useProgram(blurProgram);
@@ -1378,10 +1388,7 @@ void main() {
       interaction.pointerStrength,
     );
 
-    gl.uniform1f(
-      compositeUniforms.pointerWake,
-      interaction.pointerWake,
-    );
+    gl.uniform1f(compositeUniforms.pointerWake, interaction.pointerWake);
 
     gl.uniform1f(
       compositeUniforms.ambientStrength,

@@ -3,7 +3,6 @@ import { MTLLoader } from "https://esm.sh/three@0.180.0/examples/jsm/loaders/MTL
 import { OBJLoader } from "https://esm.sh/three@0.180.0/examples/jsm/loaders/OBJLoader.js";
 
 if (window.__fihInitialized) throw new Error("[fih] Already initialized");
-
 window.__fihInitialized = true;
 
 loadfih().catch((error) => {
@@ -187,8 +186,7 @@ function resize() {
     const verticalFov = Math.tan(halfFov);
     const horizontalFov = verticalFov * camera.aspect;
 
-    const fill =
-      camera.aspect < 1 ? VIEW_FILL_PORTRAIT : VIEW_FILL_LANDSCAPE;
+    const fill = camera.aspect < 1 ? VIEW_FILL_PORTRAIT : VIEW_FILL_LANDSCAPE;
 
     const distance =
       Math.max(verticalHalf / verticalFov, radialHalf / horizontalFov) / fill;

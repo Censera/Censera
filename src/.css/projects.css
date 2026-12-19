@@ -1,31 +1,42 @@
 :root {
-    --accent: oklch(70.4% 0.0898 55.952);
-    --secondary: oklch(62.38% 0.12171 27.99);
+  --fg: oklch(90% 0.0291 91.657);
+  --accent: oklch(70.4% 0.0898 55.952);
+  --secondary: oklch(62.38% 0.12171 27.99);
+  --lang: oklch(67.253% 0.03436 224.5);
 }
 
 .wip {
-    color: var(--secondary);
+  color: var(--secondary);
+}
+
+.projects {
+  margin-top: 2.5rem;
 }
 
 .project {
-    display: flex;
-    flex-direction: column;
-    min-height: 7rem;
-    padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid oklch(from var(--fg) l c h / 7%);
+}
+
+.project:nth-last-child(-n + 1) {
+  border: none;
 }
 
 .name {
-    color: var(--accent);
-    margin: 0;
+  color: var(--accent);
+  margin: 0;
+  width: fit-content;
 }
 
 .description {
-    font-style: italic;
-    margin: 0.35rem 0;
+  font-style: italic;
+  margin: 0.35rem 0;
 }
 
 .language {
-    color: var(--accent);
-    align-self: flex-end;
-    margin-top: auto;
+  color: var(--lang);
 }
