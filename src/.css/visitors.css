@@ -1,0 +1,45 @@
+.odometer {
+  display: inline-flex;
+  vertical-align: baseline;
+  height: 1.6em;
+  overflow: hidden;
+
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1.6em;
+
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings:
+    "tnum" 1,
+    "lnum" 1,
+    "zero" 1;
+}
+
+.odometer-digit {
+  display: inline-block;
+  width: 1ch;
+  height: 1.6em;
+  overflow: hidden;
+}
+
+.odometer-digit > span {
+  display: block;
+  width: 1ch;
+  line-height: 1.6em;
+  word-break: break-all;
+
+  animation: odometer-roll 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes odometer-roll {
+  to {
+    transform: translateY(calc(var(--to) * -1.6em));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odometer-digit > span {
+    animation: none;
+  }
+}
