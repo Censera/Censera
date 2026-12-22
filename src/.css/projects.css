@@ -2,7 +2,7 @@
   --fg: oklch(90% 0.0291 91.657);
   --accent: oklch(70.4% 0.0898 55.952);
   --secondary: oklch(62.38% 0.12171 27.99);
-  --lang: oklch(67.253% 0.03436 224.5);
+  --info: oklch(67.253% 0.03436 224.5);
 }
 
 .wip {
@@ -38,5 +38,5 @@
 }
 
 .language {
-  color: var(--lang);
+  color: var(--info);
 }
