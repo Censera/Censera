@@ -1,185 +1,272 @@
 const CFG = {
   maxLevel: 20,
-  size: (L) => L + 1,
-  flashMs: 1000,
-  gapMs: 0,
-  recallMs: (L) => (L + 1) * 1000,
-  targets: (L) => L + 1,
-  misses: (L) => Math.round((L - 1) / 2 + 1),
+  size: (level) => level + 2,
+
+  patternSizes: [4, 5, 9, 11, 13, 14, 16],
+  patternSize: (level) => CFG.patternSizes[level] ?? Math.round(2 * level + 4),
+
+  flashMs: 1500,
+  startDelayMs: 600,
+  correctMs: 400,
+  wrongMs: 400,
+  fadeMs: 350,
   betweenMs: 900,
   bootMs: 1200,
   spinnerDelayMs: 200,
-  noteMs: 3000,
 };
-const rng = Math.random;
+
 const $ = (id) => document.getElementById(id);
-const board = $("board"),
-  note = $("note");
+const board = $("board");
+
 const S = {
   phase: "ready",
-  level: 1,
-  targets: new Set(),
-  found: 0,
-  wrong: 0,
-  allowed: 1,
-  mult: 1,
+  level: 0,
+  sequence: [],
+  index: 0,
   tiles: [],
-  timers: [],
-  done: new Set(),
+  timers: new Set(),
+  round: 0,
+  startedAt: 0,
+  elapsed: 0,
+  timerInterval: null,
 };
 
-const later = (fn, ms) => S.timers.push(setTimeout(fn, ms));
-const stop = () => {
-  S.timers.forEach(clearTimeout);
-  S.timers = [];
-  clearInterval(S.tick);
-};
-const hideNote = () => note.classList.remove("show");
-const toast = (msg, bad, ms) => {
-  note.textContent = msg;
-  note.classList.toggle("bad", !!bad);
-  note.classList.add("show");
-  later(hideNote, ms);
-};
+function later(fn, ms) {
+  const id = setTimeout(() => {
+    S.timers.delete(id);
+    fn();
+  }, ms);
+
+  S.timers.add(id);
+  return id;
+}
+
+function stopTimers() {
+  for (const id of S.timers) clearTimeout(id);
+  S.timers.clear();
+}
 
 function render() {
-  const end = S.phase === "over" || S.phase === "won";
   $("sLvl").textContent = S.level;
-  $("sFound").textContent = S.found;
-  $("sTotal").textContent = S.targets.size || CFG.targets(S.level);
-  $("sMiss").textContent = S.wrong;
-  $("sAllowed").textContent = S.allowed;
+  $("sFound").textContent = S.index;
+  $("sTotal").textContent = S.sequence.length || CFG.patternSize(S.level);
+
   $("lock").hidden = S.phase !== "ready";
-  $("restart").classList.toggle("alert", end);
   $("restart").disabled = S.phase === "ready";
-}
 
-function buildBoard(n) {
-  board.style.gridTemplateColumns = "repeat(" + n + ",1fr)";
-  board.style.gridTemplateRows = "repeat(" + n + ",1fr)";
-  const t = Math.min(1, Math.max(0, Math.log(n / 2) / Math.log(4)));
-  board.style.setProperty("--tg", (12 - 10 * t).toFixed(2) + "px");
-  board.style.setProperty("--tr", (14 * (1 - t)).toFixed(2) + "px");
-  board.style.setProperty("--tl", (3 * (1 - t)).toFixed(2) + "px");
-  board.replaceChildren();
-  S.tiles = [];
-  for (let i = 0; i < n * n; i++) {
-    const b = document.createElement("button");
-    b.className = "tile";
-    b.setAttribute("aria-label", "Tile " + (i + 1));
-    b.addEventListener("click", () => pick(i));
-    board.appendChild(b);
-    S.tiles.push(b);
-  }
-}
-
-function chooseTargets(total, k) {
-  const a = [...Array(total).keys()];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return new Set(a.slice(0, k));
-}
-
-function startLevel() {
-  stop();
-  const L = S.level,
-    n = CFG.size(L);
-  buildBoard(n);
-  S.targets = chooseTargets(n * n, CFG.targets(L));
-  S.found = 0;
-  S.wrong = 0;
-  S.done = new Set();
-  S.allowed = CFG.misses(L);
-  S.mult = Number($("selTime").value) || 1;
-  S.phase = "show";
-  hideNote();
-  render();
-  $("sTime").textContent = Math.ceil((CFG.recallMs(L) * S.mult) / 1000);
-  ["statTime", "statMiss"].forEach((id) => $(id).classList.remove("bad"));
-  let t = 600;
-  for (const i of S.targets) {
-    later(() => S.tiles[i].classList.add("on"), t);
-    later(() => S.tiles[i].classList.remove("on"), t + CFG.flashMs);
-    t += CFG.flashMs + CFG.gapMs;
-  }
-  later(beginRecall, t);
-}
-
-function beginRecall() {
-  S.phase = "pick";
-  const ms = CFG.recallMs(S.level) * S.mult;
-  S.deadline = performance.now() + ms;
-  S.tick = setInterval(updateTime, 100);
-  later(() => {
-    if (S.phase === "pick") failLevel("Time is up");
-  }, ms);
-}
-
-function updateTime() {
-  $("sTime").textContent = Math.max(
-    0,
-    Math.ceil((S.deadline - performance.now()) / 1000),
+  $("restart").classList.toggle(
+    "alert",
+    S.phase === "won" || S.phase === "over",
   );
 }
 
-function pick(i) {
-  const t = S.tiles[i];
-  if (S.phase !== "pick" || S.done.has(i)) return;
-  S.done.add(i);
-  if (S.targets.has(i)) {
-    t.classList.add("on");
-    S.found++;
-    render();
-    if (S.found === S.targets.size) passLevel();
-  } else {
-    t.classList.add("miss");
-    S.wrong++;
-    render();
-    if (S.wrong >= S.allowed) failLevel();
+function buildBoard(size) {
+  board.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+  board.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+
+  const t = Math.min(1, Math.max(0, Math.log(size / 2) / Math.log(4)));
+
+  board.style.setProperty("--tg", `${(12 - 10 * t).toFixed(2)}px`);
+  board.style.setProperty("--tr", `${(14 * (1 - t)).toFixed(2)}px`);
+  board.style.setProperty("--tl", `${(3 * (1 - t)).toFixed(2)}px`);
+
+  board.replaceChildren();
+  S.tiles = [];
+
+  for (let i = 0; i < size * size; i++) {
+    const tile = document.createElement("button");
+
+    tile.className = "tile";
+    tile.type = "button";
+    tile.setAttribute("aria-label", `Tile ${i + 1}`);
+
+    tile.addEventListener("click", () => pick(i));
+
+    board.appendChild(tile);
+    S.tiles.push(tile);
   }
 }
 
+function shuffledCells(total, count) {
+  const cells = Array.from({ length: total }, (_, i) => i);
+
+  for (let i = cells.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cells[i], cells[j]] = [cells[j], cells[i]];
+  }
+
+  return cells.slice(0, count);
+}
+
+function showSequence(round) {
+  let elapsed = CFG.startDelayMs;
+
+  for (const cell of S.sequence) {
+    later(() => {
+      if (S.round === round) S.tiles[cell].classList.add("on");
+    }, elapsed);
+
+    later(() => {
+      if (S.round === round) S.tiles[cell].classList.remove("on");
+    }, elapsed + CFG.flashMs);
+
+    elapsed += CFG.flashMs;
+  }
+
+  later(() => {
+    if (S.round !== round) return;
+
+    S.phase = "pick";
+    render();
+  }, elapsed);
+}
+
+function startLevel() {
+  stopTimers();
+  S.round++;
+
+  const size = CFG.size(S.level);
+  const count = Math.min(size * size, CFG.patternSize(S.level));
+
+  buildBoard(size);
+
+  S.sequence = shuffledCells(size * size, count);
+  S.index = 0;
+  S.phase = "show";
+
+  render();
+  showSequence(S.round);
+}
+
+function clearFeedback(tile, feedback) {
+  tile.classList.add("fade");
+  tile.classList.remove(feedback);
+
+  setTimeout(() => tile.classList.remove("fade"), CFG.fadeMs);
+}
+
+function replaySequence() {
+  stopTimers();
+  S.round++;
+
+  S.index = 0;
+  S.phase = "show";
+
+  for (const tile of S.tiles) {
+    tile.classList.remove("on", "correct", "miss", "fade");
+  }
+
+  render();
+  showSequence(S.round);
+}
+
+function pick(cell) {
+  if (S.phase !== "pick") return;
+
+  const tile = S.tiles[cell];
+  const expected = S.sequence[S.index];
+
+  if (cell !== expected) {
+    S.phase = "wrong";
+    tile.classList.add("miss");
+
+    later(() => {
+      clearFeedback(tile, "miss");
+
+      later(() => {
+        replaySequence();
+      }, CFG.fadeMs);
+    }, CFG.wrongMs);
+
+    return;
+  }
+
+  S.index++;
+  tile.classList.add("correct");
+
+  render();
+
+  setTimeout(() => clearFeedback(tile, "correct"), CFG.correctMs);
+
+  if (S.index === S.sequence.length) passLevel();
+}
+
 function passLevel() {
-  clearInterval(S.tick);
-  if (S.level === CFG.maxLevel) {
+  stopTimers();
+
+  if (S.level >= CFG.maxLevel) {
     S.phase = "won";
-    toast("You cleared all " + CFG.maxLevel + " levels", false, CFG.noteMs);
+    stopTimer();
     render();
     return;
   }
+
   S.phase = "between";
-  toast("Level " + S.level + " cleared", false, CFG.betweenMs);
+  render();
+
   later(() => {
     S.level++;
     startLevel();
   }, CFG.betweenMs);
 }
 
-function failLevel(why) {
-  clearInterval(S.tick);
-  $(why ? "statTime" : "statMiss").classList.add("bad");
-  S.phase = "over";
-  S.targets.forEach((i) => {
-    if (!S.done.has(i)) S.tiles[i].classList.add("reveal");
-  });
-  toast(why || "Game over", true, CFG.noteMs);
-  render();
+function newGame() {
+  stopTimers();
+  startTimer();
+
+  S.level = Number($("selLevel").value) || 0;
+  startLevel();
 }
 
-const newGame = () => {
-  S.level = Number($("selLevel").value);
-  startLevel();
-};
+function updateTimer() {
+  const elapsed = S.elapsed + (S.startedAt ? Date.now() - S.startedAt : 0);
+
+  const seconds = Math.floor(elapsed / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const remainder = seconds % 60;
+
+  const timer = $("timer");
+
+  timer.textContent = `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
+
+  timer.classList.toggle("warning", seconds >= 300 && seconds < 600);
+  timer.classList.toggle("danger", seconds >= 600);
+}
+
+function startTimer() {
+  stopTimer();
+
+  S.elapsed = 0;
+  S.startedAt = Date.now();
+
+  updateTimer();
+  S.timerInterval = setInterval(updateTimer, 250);
+}
+
+function stopTimer() {
+  if (S.startedAt) {
+    S.elapsed += Date.now() - S.startedAt;
+    S.startedAt = 0;
+  }
+
+  clearInterval(S.timerInterval);
+  S.timerInterval = null;
+
+  updateTimer();
+}
 
 function boot() {
   const spinner = setTimeout(
     () => ($("boot").hidden = false),
     CFG.spinnerDelayMs,
   );
+
   const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-  const cap = new Promise((done) => setTimeout(done, CFG.bootMs));
+
+  const cap = new Promise((resolve) => {
+    setTimeout(resolve, CFG.bootMs);
+  });
+
   Promise.race([fonts, cap]).then(() => {
     clearTimeout(spinner);
     $("boot").hidden = true;
@@ -189,8 +276,15 @@ function boot() {
 
 $("start").addEventListener("click", newGame);
 $("restart").addEventListener("click", newGame);
+
 $("sMax").textContent = CFG.maxLevel;
-for (let l = 1; l <= CFG.maxLevel; l++) $("selLevel").add(new Option(l, l));
-buildBoard(CFG.size(1));
+
+for (let level = 0; level <= CFG.maxLevel; level++) {
+  $("selLevel").add(new Option(level, level));
+}
+
+$("selLevel").value = "0";
+
+buildBoard(CFG.size(0));
 render();
 boot();
