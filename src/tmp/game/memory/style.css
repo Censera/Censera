@@ -9,12 +9,13 @@
   --muted: #777;
   --line: #e5e5e5;
   --line-d: #cfcfcf;
-  --green: #58cc02;
-  --green-d: #58a700;
-  --blue: #1cb0f6;
-  --blue-d: #1899d6;
-  --red: #ff4b4b;
-  --red-d: #ea2b2b;
+  --green: #00ca75;
+  --green-d: #01a35f;
+  --blue: #449bff;
+  --blue-d: #2c7ad3;
+  --red: #ff4059;
+  --red-d: #d32c42;
+  --orange: #f97316;
   --r: 8px;
   color-scheme: light;
   box-sizing: border-box;
@@ -97,7 +98,7 @@ button {
 }
 
 #timer.warning {
-  color: #f4d03f;
+  color: var(--orange);
 }
 
 #timer.danger {
@@ -328,7 +329,7 @@ button {
 }
 
 .next:hover {
-  background: #61d800;
+  background: var(--green);
 }
 
 .next.big {
@@ -357,4 +358,16 @@ button {
     animation: none !important;
     transition: none !important;
   }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 40% { transform: translateX(-5px); }
+  30%, 60% { transform: translateX(5px); }
+  50%, 80% { transform: translateX(-3px); }
+  40%, 90% { transform: translateX(1px); }
+}
+
+#board.shake {
+  animation: shake 280ms ease-in-out;
 }

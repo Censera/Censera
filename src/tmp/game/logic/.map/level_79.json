@@ -1,20 +1,25 @@
 {
   "map": [
-    "xxxxxxxx",
-    "xxBbrbgx",
-    "xxrbgxrx",
-    "xxGxbxrx",
-    "xxbxrxgx",
-    "xgrrgbbx",
-    "xBxxxxxx",
-    "xRxxxxxx",
-    "xxxxxxxx"
+    "xxxxxxxxxxxxxxx",
+    "xxxxxxxxxxxxxbx",
+    "xxxxxxxxxxRbgRx",
+    "xxxxxxxxxxbxxxx",
+    "xxxxxxxbgRbxxxx",
+    "xxxxxxxbxxxxxxx",
+    "xxxxGrbGxxxxxxx",
+    "xxxxbxxxxxxxxxx",
+    "xrbGrxxxxxxxxxx",
+    "xRRxxxxxxxxxxxx",
+    "xxxxxxxxxxxxxxx"
   ],
   "starting_pos": {
-    "x": 2,
-    "y": 4,
-    "dir": "up"
+    "x": 13,
+    "y": 1,
+    "dir": "down"
   },
-  "functions": [11, 5, 3, 2],
-  "fill": false
+  "functions": [
+    3,
+    8
+  ],
+  "fill": []
 }

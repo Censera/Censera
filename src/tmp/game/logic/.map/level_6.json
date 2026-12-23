@@ -1,20 +1,21 @@
 {
   "map": [
-    "xxxxxxxxxx",
-    "xrRRRRRRBx",
-    "xxxxxxxxRx",
-    "xxxxxxxxRx",
-    "xxxxxxxxRx",
-    "xxxxxxxxRx",
-    "xxxxxxxxRx",
-    "xxxxxxxxRx",
-    "xxxxxxxxRx",
-    "xxxxxxxxxx"
+    "xxxxxxxxx",
+    "xxBGGBxGx",
+    "xxBRRGRGx",
+    "xxxGGGGGx",
+    "xxxGGGGGx",
+    "xgGBBBGGx",
+    "xxxxxxBBx",
+    "xxxxxxxxx"
   ],
   "starting_pos": {
     "x": 1,
-    "y": 1,
+    "y": 5,
     "dir": "right"
   },
-  "functions": [3]
+  "functions": [
+    5
+  ],
+  "fill": []
 }

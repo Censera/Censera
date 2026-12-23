@@ -1,26 +1,35 @@
 {
-  "title": "Custom Level",
   "map": [
-    "xxxxxxxxxxxxxxxxx",
-    "xBgggggggggggggBx",
-    "xgxxxxxxxxxxxxxxx",
-    "xgxBggggBgggBxxxx",
-    "xgxgBggggggggggBx",
-    "xgxgBgggBgrggxxgx",
-    "xgxBggggrgrggxxgx",
-    "xgxxxxxrggggBxxgx",
-    "xgxBggggrxxxxxxgx",
-    "xgxggrgBxxxxxxxgx",
-    "xgxggrgBggggggBgx",
-    "xBggggggggggggBgx",
-    "xxxBgggBgggggggBx",
-    "xxxxxxxxxxxxxxxxx"
+    "xxxxxxxxxxxxxxxxxx",
+    "xrrrrrrrrrrrrrrrrx",
+    "xbbbbbbbbbbbbbbbbx",
+    "xbbGbGGGbGGGbGGGbx",
+    "xbGGbGbGbGbGGGbGbx",
+    "xbbGbGbGbGbGbGbGbx",
+    "xbbGbGbGbGGGbGGGbx",
+    "xbbGbGGGbbbGGGbbbx",
+    "xbbbbbbbbbbbbbbbbx",
+    "xbbbbGGGbGbGbGbGbx",
+    "xbbbbbGbbGGGbbGbbx",
+    "xbbbbbGbbGbGbGbGbx",
+    "xrrrrrrrrrrrrrrrrx",
+    "xxxxxxxxxxxxxxxxxx"
   ],
   "starting_pos": {
-    "x": 8,
-    "y": 6,
-    "dir": "right"
+    "x": 1,
+    "y": 1,
+    "dir": "down"
   },
-  "functions": [4],
-  "fill": false
+  "functions": [
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "fill": [
+    "R",
+    "B",
+    "G"
+  ]
 }

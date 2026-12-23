@@ -1,25 +1,27 @@
 {
   "map": [
-    "xxxxxxxxxxxxxxxxxx",
-    "xxxBxxxxxxxBxxBxxx",
-    "xBGRGGGGGGGRGGRGBx",
-    "xxxGxxxxxxxxxxGxxx",
-    "xBGRxxRGGGRxxxRGBx",
-    "xxxGxxGxxxGxxxGxxx",
-    "xBGGGGGGGGRxxxGxxx",
-    "xBGGGGGGgGRRxxGxxx",
-    "xxxGxxGxxxGGxxGxxx",
-    "xBGRGGRGGGGRGGRGBx",
-    "xxxGxxGxxxGGxxGxxx",
-    "xBGGGGGGGGRGGGRGBx",
-    "xxxBxxBxxxBBxxBxxx",
-    "xxxxxxxxxxxxxxxxxx"
+    "xxxxxxxxxxxxxxxxx",
+    "xbgbxxxxxxxxxBgbx",
+    "xbggbxxxxxxxBggbx",
+    "xxbggbxxxxxBggbxx",
+    "xxxbggbxxxBggbxxx",
+    "xxxxbggbxbggbxxxx",
+    "xxxxxbggbggbxxxxx",
+    "xxxxxxbgggbxxxxxx",
+    "xxxxxbggbggbxxxxx",
+    "xxxxbggbxbggbxxxx",
+    "xxxbggbxxxbggbxxx",
+    "xxbggbxxxxxbggbxx",
+    "xxbgbxxxxxxxbgbxx",
+    "xxxxxxxxxxxxxxxxx"
   ],
   "starting_pos": {
     "x": 8,
     "y": 7,
-    "dir": "left"
+    "dir": "right"
   },
-  "functions": [5],
-  "fill": false
+  "functions": [
+    5
+  ],
+  "fill": []
 }

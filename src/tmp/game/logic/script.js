@@ -1,3 +1,4 @@
+
 const CFG = {
   histCap: 3000,
   maxStack: 256,
@@ -7,18 +8,24 @@ const CFG = {
   tMax: 40,
   histShow: 80,
 };
+
 const SPEEDS = [0.5, 1, 2, 4, 8, 12, 67];
+
 const ANGLE = { right: 0, down: 90, left: 180, up: 270 };
 const TURN_LEFT = { up: "left", down: "right", left: "down", right: "up" };
 const TURN_RIGHT = { up: "right", down: "left", left: "up", right: "down" };
+
 const COLOR_OF = { b: "blue", r: "red", g: "green" };
+
 const FILL = {
   fillR: ["r", "red"],
   fillG: ["g", "green"],
   fillB: ["b", "blue"],
 };
+
 const isTile = (c) => !!c && "rgbRGB".includes(c);
 const $ = (id) => document.getElementById(id);
+
 const icon = (id, cls, style) =>
   `<svg class="ic${cls ? " " + cls : ""}"${style ? ' style="' + style + '"' : ""}><use href="#i-${id}"/></svg>`;
 
@@ -34,6 +41,7 @@ const store = {
       return d;
     }
   },
+
   set(k, v) {
     try {
       localStorage.setItem("rz2:" + k, JSON.stringify(v));
@@ -46,7 +54,7 @@ const S = {
   level: null,
   data: null,
   program: [],
-  fill: false,
+  fill: [],
   selected: null,
   M: null,
   hist: [],
@@ -60,21 +68,27 @@ const S = {
   curEl: null,
   req: 0,
   loadTimer: 0,
+
   solved: new Set(
     asArray(store.get("solved", [])).map(Number).filter(Number.isFinite),
   ),
+
   speedIdx: (() => {
     const v = Number(store.get("speed", 1));
-    return Number.isInteger(v) && v >= 0 ? Math.min(v, SPEEDS.length - 1) : 1;
+    return Number.isInteger(v) && v >= 0
+      ? Math.min(v, SPEEDS.length - 1)
+      : 1;
   })(),
 };
 
 const countStars = (m) =>
   m.reduce((n, row) => n + [...row].filter((c) => "BRG".includes(c)).length, 0);
+
 const delayOf = (info) => (info.delay * 1000) / SPEEDS[S.speedIdx];
 
 function newMachine() {
   const sp = S.data.starting_pos;
+
   return {
     map: [...S.data.map],
     robot: { x: sp.x, y: sp.y, dir: sp.dir },
@@ -110,6 +124,7 @@ function matches(M, color) {
 
 function moveRobot(M) {
   const r = M.robot;
+
   if (r.dir === "up") r.y--;
   else if (r.dir === "down") r.y++;
   else if (r.dir === "left") r.x--;
@@ -118,14 +133,17 @@ function moveRobot(M) {
 
 function fillTile(M, key) {
   const { x, y } = M.robot;
+
   M.map[y] = M.map[y].slice(0, x) + FILL[key][0] + M.map[y].slice(x + 1);
 }
 
 function collect(M) {
   const { x, y } = M.robot;
   const c = M.map[y][x];
+
   if ("BRG".includes(c))
     M.map[y] = M.map[y].slice(0, x) + c.toLowerCase() + M.map[y].slice(x + 1);
+
   M.stars = countStars(M.map);
 }
 
@@ -133,25 +151,34 @@ function settle(st) {
   while (st.length) {
     const top = st[st.length - 1];
     const fn = S.program[top.f];
+
     while (top.i < fn.length && fn[top.i].movement === null) top.i++;
+
     if (top.i < fn.length) return;
+
     st.pop();
   }
 }
 
 function step(M) {
   if (M.result !== null) return null;
+
   const st = M.stack;
+
   settle(st);
+
   if (!st.length) {
     M.result = M.stars ? 1 : 0;
     return null;
   }
+
   const fr = st[st.length - 1];
   const f = fr.f,
     i = fr.i,
     s = S.program[f][i];
+
   fr.i++;
+
   const info = {
     f,
     i,
@@ -160,28 +187,35 @@ function step(M) {
     delay: 1,
     skipped: false,
   };
+
   if (matches(M, s.color)) {
     const mv = s.movement;
+
     if (mv === "forward") moveRobot(M);
     else if (mv === "left") M.robot.dir = TURN_LEFT[M.robot.dir];
     else if (mv === "right") M.robot.dir = TURN_RIGHT[M.robot.dir];
     else if (FILL[mv]) fillTile(M, mv);
     else if (typeof mv === "number") {
       settle(st);
+
       if (st.length >= CFG.maxStack) M.result = 3;
       else st.push({ f: mv, i: 0 });
+
       info.delay = 0.25;
     }
   } else {
     info.skipped = true;
     info.delay = 0.25;
   }
+
   M.steps++;
+
   if (outOfMap(M)) M.result = 2;
   else {
     collect(M);
     if (M.stars === 0) M.result = 0;
   }
+
   return info;
 }
 
@@ -208,13 +242,17 @@ function resetMachine() {
 
 function doStep() {
   S.hist.push(snapshot(S.M));
+
   const info = step(S.M);
+
   if (!info) {
     S.hist.pop();
     renderStep();
     return null;
   }
+
   S.cur = { f: info.f, i: info.i };
+
   S.log.push({
     f: info.f,
     i: info.i,
@@ -222,33 +260,43 @@ function doStep() {
     color: info.color,
     skip: info.skipped,
   });
+
   if (S.hist.length > CFG.histCap) {
     S.hist.shift();
     S.log.shift();
   }
+
   renderStep();
+
   if (S.M.result === 0) onWin();
+
   return info;
 }
 
 function tick() {
   if (!S.running) return;
+
   const info = doStep();
+
   if (!info || S.M.result !== null) {
     S.running = false;
     renderCtl();
     return;
   }
+
   S.timer = setTimeout(tick, delayOf(info));
 }
 
 function play() {
   if (!S.data) return;
+
   if (S.running) {
     pause();
     return;
   }
+
   if (S.M.result !== null) resetMachine();
+
   S.running = true;
   renderCtl();
   tick();
@@ -256,30 +304,39 @@ function play() {
 
 function stop() {
   if (!S.data) return;
+
   pause();
   resetMachine();
 }
 
 function stepForward() {
   if (!S.data) return;
+
   pause();
+
   if (S.M.result === null) doStep();
 }
 
 function stepBack() {
   if (!S.data) return;
+
   pause();
+
   const snap = S.hist.pop();
   if (!snap) return;
+
   S.M = {
     ...snap,
     map: [...snap.map],
     robot: { ...snap.robot },
     stack: snap.stack.map((fr) => ({ ...fr })),
   };
+
   S.log.pop();
+
   const last = S.log[S.log.length - 1];
   S.cur = last ? { f: last.f, i: last.i } : null;
+
   renderStep();
 }
 
@@ -288,7 +345,9 @@ async function getJSON(url) {
     cache: "no-store",
     signal: AbortSignal.timeout(CFG.fetchMs),
   });
+
   if (!r.ok) throw new Error(url + " " + r.status);
+
   return r.json();
 }
 
@@ -304,21 +363,27 @@ function validLevel(d) {
     Object.hasOwn(ANGLE, d.starting_pos.dir) &&
     Array.isArray(d.functions) &&
     d.functions.length > 0 &&
-    d.functions.every((n) => Number.isInteger(n) && n >= 0)
+    d.functions.every((n) => Number.isInteger(n) && n >= 0) &&
+    Array.isArray(d.fill) &&
+    d.fill.every((c) => ["R", "G", "B"].includes(c))
   );
 }
 
 async function fetchLevel(n) {
   const d = await getJSON(`./.map/level_${n}.json`);
+
   if (!validLevel(d)) throw new Error("invalid level " + n);
+
   return d;
 }
 
 async function discoverLevels() {
   const j = await getJSON("./.map/index.json");
   const l = j?.levels ?? j;
+
   if (Number.isInteger(l) && l > 0)
     return Array.from({ length: l }, (_, i) => i + 1);
+
   return [...new Set(asArray(l).map(Number).filter(Number.isFinite))].sort(
     (a, b) => a - b,
   );
@@ -326,6 +391,7 @@ async function discoverLevels() {
 
 function loading(on) {
   const el = $("loader");
+
   if (!on) {
     clearTimeout(S.loadTimer);
     S.loadTimer = 0;
@@ -333,7 +399,9 @@ function loading(on) {
     $("app").inert = false;
     return;
   }
+
   $("app").inert = true;
+
   if (!S.loadTimer && el.hidden)
     S.loadTimer = setTimeout(() => {
       S.loadTimer = 0;
@@ -362,18 +430,22 @@ function validMove(mv, count) {
     mv === "forward" ||
     mv === "left" ||
     mv === "right" ||
-    (S.fill && !!FILL[mv]) ||
+    (typeof mv === "string" &&
+      Object.hasOwn(FILL, mv) &&
+      S.fill.includes(mv.slice(-1))) ||
     (Number.isInteger(mv) && mv >= 0 && mv < count)
   );
 }
 
 function buildProgram(lens) {
   const saved = store.get("prog:" + S.level, null);
+
   return lens.map((len, f) =>
     Array.from({ length: len }, (_, i) => {
       const sv = saved?.[f]?.[i];
       const mv = sv ? sv[0] : null,
         color = sv ? sv[1] : null;
+
       return {
         movement: validMove(mv, lens.length) ? mv : null,
         color: ["red", "green", "blue"].includes(color) ? color : null,
@@ -391,37 +463,49 @@ function saveProgram() {
 
 async function loadLevel(n) {
   pause();
+
   const req = ++S.req;
+
   loading(true);
+
   let data = null;
+
   try {
     data = await fetchLevel(n);
   } catch (e) {
     fail(e);
   }
+
   if (req !== S.req) return;
+
   loading(false);
+
   if (!data) {
     goLevels();
     return;
   }
+
   S.level = n;
   store.set("level", n);
   store.set("open", true);
+
   S.data = data;
-  S.fill = data.fill === true;
+  S.fill = data.fill;
+
   S.program = buildProgram(data.functions);
   S.selected = null;
   S.M = newMachine();
   S.hist = [];
   S.log = [];
   S.cur = null;
+
   buildMap();
   renderProgram();
   renderPalette();
   renderStep();
   showScreen("game");
   fitUI();
+
   if (document.fonts) document.fonts.ready.then(fitUI);
 }
 
@@ -429,6 +513,7 @@ function renderHeader() {
   const onGame = !$("game").hidden;
   const done = S.ids.filter((n) => S.solved.has(n)).length;
   const pct = S.ids.length ? Math.floor((done * 100) / S.ids.length) : 0;
+
   $("topRight").innerHTML = onGame
     ? `<span>Level: ${S.level}</span>`
     : `${icon("trophy")}<span>${pct}%</span>`;
@@ -436,18 +521,22 @@ function renderHeader() {
 
 function renderLevels() {
   const last = store.get("level", null);
+
   $("grid").innerHTML = S.ids
     .map(
       (n) =>
         `<button class="lt${S.solved.has(n) ? " done" : ""}${n === last ? " last" : ""}" data-n="${n}" aria-label="Level ${n}">${n}</button>`,
     )
     .join("");
+
   $("empty").hidden = S.ids.length > 0;
+
   renderHeader();
 }
 
 function buildMap() {
   const m = $("map");
+
   S.cells = [];
   m.classList.remove("ready");
 
@@ -468,19 +557,26 @@ function buildMap() {
 
 function updateMap() {
   if (!S.M) return;
+
   const M = S.M,
     { rows, cols } = S.dims;
+
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
       const c = M.map[y][x] ?? " ";
       const here = x === M.robot.x && y === M.robot.y;
       const sig = c + (here ? "@" + M.robot.dir : "");
+
       const cell = S.cells[y * cols + x];
+
       if (cell.sig === sig) continue;
+
       cell.sig = sig;
+
       const bot = here
         ? icon("bot", "bot", `transform:rotate(${ANGLE[M.robot.dir] + 45}deg)`)
         : "";
+
       if (!isTile(c)) {
         cell.el.className = "cell void";
         cell.el.innerHTML = bot;
@@ -538,9 +634,13 @@ function fitUI() {
   const slots = Math.max(6, ...S.program.map((f) => f.length));
   const cap = $("app").clientWidth * 0.55;
 
-  const sideWidth = Math.min(Math.ceil((slots + 1) * t + slots * 4 + 6), cap);
+  const sideWidth = Math.min(
+    Math.ceil((slots + 1) * t + slots * 4 + 6),
+    cap,
+  );
 
   const root = document.documentElement;
+
   root.style.setProperty("--t", `${t}px`);
   root.style.setProperty("--sidew", `${sideWidth}px`);
 
@@ -549,12 +649,15 @@ function fitUI() {
 
 function tile(mv, color, cls, tag, attrs) {
   let inner = "";
+
   if (mv === "forward") inner = icon("up");
   else if (mv === "left") inner = icon("left");
   else if (mv === "right") inner = icon("right");
   else if (FILL[mv]) inner = icon("fill", `fc ${FILL[mv][1]}`);
   else if (typeof mv === "number") inner = `ƒ${mv + 1}`;
+
   tag = tag || "span";
+
   return `<${tag} class="slot${color ? " " + color : ""}${cls ? " " + cls : ""}"${attrs || ""}>${inner}</${tag}>`;
 }
 
@@ -577,20 +680,26 @@ function renderProgram() {
         "</div>",
     )
     .join("");
+
   S.slotEls = S.program.map(() => []);
+
   $("funcs")
     .querySelectorAll(".slot")
     .forEach((el) => {
       S.slotEls[Number(el.dataset.f)][Number(el.dataset.i)] = el;
     });
+
   S.curEl = null;
   markCur();
 }
 
 function markCur() {
   if (S.curEl) S.curEl.classList.remove("cur");
+
   S.curEl = null;
+
   const el = S.cur && S.slotEls[S.cur.f]?.[S.cur.i];
+
   if (el) {
     el.classList.add("cur");
     S.curEl = el;
@@ -599,20 +708,25 @@ function markCur() {
 
 function renderPalette() {
   const sel = (k) => (S.selected === k ? " sel" : "");
+
   const cmd = (k, inner, label) =>
     `<button class="cmd${sel(k)}" data-k="${k}" aria-label="${label}" title="${label}">${inner}</button>`;
+
   const has = !!S.data;
+
   $("dirs").innerHTML = has
     ? cmd("forward", icon("up"), "Forward") +
       cmd("left", icon("left"), "Turn left") +
       cmd("right", icon("right"), "Turn right") +
       cmd("clear", icon("x"), "Delete")
     : "";
+
   $("calls").innerHTML = has
     ? S.program
         .map((_, i) => cmd(`F${i + 1}`, `F${i + 1}`, `Call function ${i + 1}`))
         .join("")
     : "";
+
   $("conds").innerHTML = has
     ? ["red", "blue", "green"]
         .map(
@@ -621,40 +735,49 @@ function renderPalette() {
         )
         .join("")
     : "";
-  $("fillBox").hidden = !(has && S.fill);
-  $("fills").innerHTML =
-    has && S.fill
-      ? Object.keys(FILL)
-          .map((k) =>
-            cmd(k, icon("fill", `fc ${FILL[k][1]}`), `Fill ${FILL[k][1]}`),
-          )
-          .join("")
-      : "";
+
+  $("fillBox").hidden = !(has && S.fill.length);
+
+  $("fills").innerHTML = has
+    ? S.fill
+        .map((c) => {
+          const k = `fill${c}`;
+          return cmd(k, icon("fill", `fc ${FILL[k][1]}`), `Fill ${FILL[k][1]}`);
+        })
+        .join("")
+    : "";
 }
 
 function renderHist() {
   const box = $("hist");
   const list = S.log.slice(-CFG.histShow);
+
   let html = "",
     prev = -1;
+
   list.forEach((e, n) => {
     if (e.f !== prev) {
       html += `<span class="fl sm">ƒ${e.f + 1}</span>`;
       prev = e.f;
     }
+
     html += tile(
       e.mv,
       e.color,
       `h${e.skip ? " skip" : ""}${n === list.length - 1 ? " cur" : ""}`,
     );
   });
+
   const r = S.M ? S.M.result : null;
+
   if (r === 0) {
     const next = S.ids[S.ids.indexOf(S.level) + 1];
+
     html += `<span class="res ok">In ${S.M.steps} steps</span><button class="next" id="nextBtn">${next !== undefined ? "Next level" : "Levels"}</button>`;
   } else if (r === 1) html += '<span class="res bad">Function is over</span>';
   else if (r === 3) html += '<span class="res bad">Too many calls</span>';
   else if (r === 2) html += '<span class="res bad">Out of this world</span>';
+
   box.innerHTML = html || '<span class="hint">Press play?</span>';
 }
 
@@ -662,15 +785,19 @@ function renderCtl() {
   const has = !!S.data;
   const state = S.running ? "pause" : "play";
   const p = $("bPlay");
+
   if (p.dataset.state !== state) {
     p.dataset.state = state;
     p.innerHTML = icon(state);
     p.setAttribute("aria-label", S.running ? "Pause" : "Play");
   }
+
   p.disabled = !has;
+
   $("bStop").disabled = !has || (!S.running && !S.hist.length);
   $("bBack").disabled = !has || !S.hist.length;
   $("bFwd").disabled = !has || (S.M !== null && S.M.result !== null);
+
   $("spd").textContent = `x${SPEEDS[S.speedIdx]}`;
 }
 
@@ -684,14 +811,18 @@ function renderStep() {
 function applyToSlot(f, i) {
   const s = S.program[f][i],
     k = S.selected;
+
   if (!k) return;
-  if (["red", "blue", "green"].includes(k)) s.color = s.color === k ? null : k;
+
+  if (["red", "blue", "green"].includes(k))
+    s.color = s.color === k ? null : k;
   else if (k === "clear") {
     s.movement = null;
     s.color = null;
   } else if (["forward", "left", "right"].includes(k) || FILL[k])
     s.movement = k;
   else if (k[0] === "F") s.movement = Number(k.slice(1)) - 1;
+
   saveProgram();
   resetMachine();
   renderProgram();
@@ -700,6 +831,7 @@ function applyToSlot(f, i) {
 function clearSlot(f, i) {
   S.program[f][i].movement = null;
   S.program[f][i].color = null;
+
   saveProgram();
   resetMachine();
   renderProgram();
@@ -707,32 +839,42 @@ function clearSlot(f, i) {
 
 $("hist").addEventListener("click", (e) => {
   if (!e.target.closest(".next")) return;
+
   const next = S.ids[S.ids.indexOf(S.level) + 1];
+
   if (next !== undefined) loadLevel(next);
   else goLevels();
 });
 
 $("grid").addEventListener("click", (e) => {
   const b = e.target.closest(".lt");
+
   if (b) loadLevel(Number(b.dataset.n));
 });
 
 $("funcs").addEventListener("click", (e) => {
   const b = e.target.closest(".slot");
+
   if (b) applyToSlot(Number(b.dataset.f), Number(b.dataset.i));
 });
 
 $("funcs").addEventListener("contextmenu", (e) => {
   const b = e.target.closest(".slot");
+
   if (!b) return;
+
   e.preventDefault();
+
   clearSlot(Number(b.dataset.f), Number(b.dataset.i));
 });
 
 function pickTool(e) {
   const b = e.target.closest("[data-k]");
+
   if (!b) return;
+
   S.selected = S.selected === b.dataset.k ? null : b.dataset.k;
+
   renderPalette();
 }
 
@@ -740,28 +882,36 @@ $("dirs").addEventListener("click", pickTool);
 $("calls").addEventListener("click", pickTool);
 $("conds").addEventListener("click", pickTool);
 $("fills").addEventListener("click", pickTool);
+
 $("bPlay").addEventListener("click", play);
 $("bStop").addEventListener("click", stop);
 $("bFwd").addEventListener("click", stepForward);
 $("bBack").addEventListener("click", stepBack);
+
 $("bSpeed").addEventListener("click", () => {
   S.speedIdx = (S.speedIdx + 1) % SPEEDS.length;
+
   store.set("speed", S.speedIdx);
   renderCtl();
 });
 
 $("back").addEventListener("click", (e) => {
   if ($("game").hidden) return;
+
   e.preventDefault();
   goLevels();
 });
 
 document.addEventListener("keydown", (e) => {
   if ($("game").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+
   const t = e.target;
+
   if (/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+
   if (e.key === " ") {
     if (t !== document.body) return;
+
     e.preventDefault();
     play();
   } else if (e.key === "ArrowRight") stepForward();
@@ -770,8 +920,10 @@ document.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("resize", fitUI);
+
 showScreen("levels");
 loading(true);
+
 discoverLevels()
   .catch((e) => {
     fail(e);
@@ -780,8 +932,11 @@ discoverLevels()
   })
   .then(async (ids) => {
     S.ids = ids;
+
     renderLevels();
+
     const last = store.get("level", null);
+
     if (store.get("open", false) && last !== null && ids.includes(last))
       await loadLevel(last);
   })
