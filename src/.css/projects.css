@@ -39,4 +39,5 @@
 
 .language {
   color: var(--info);
+  font-weight: 600;
 }

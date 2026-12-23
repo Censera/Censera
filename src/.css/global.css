@@ -45,6 +45,14 @@
   font-feature-settings: "zero" 1;
 }
 
+s {
+  text-decoration-line: line-through;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--secondary);
+  text-decoration-thickness: 2px;
+  text-decoration-skip-ink: all;
+}
+
 .bg {
   color: var(--bg);
 }
@@ -63,6 +71,7 @@
 
 .info {
   color: var(--info);
+  font-weight: 600;
 }
 
 * {
