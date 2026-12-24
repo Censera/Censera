@@ -14,8 +14,8 @@ command -v cargo >/dev/null 2>&1 || {
     exit 1
 }
 
-rm -rf dist
-mkdir -p dist
+rm -rf dist dist-get
+mkdir -p dist dist-get
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT HUP INT TERM
@@ -30,7 +30,10 @@ rm -rf "$work/site/backend"
 # minify and copy resources
 minify -r -a -s -o dist/ "$work/site/"
 
-find dist -type f \
+# build get.censera.space separetely
+minify -r -a -s -o dist-get/ get/
+
+find dist dist-get -type f \
     \( -name '*.html' -o -name '*.css' -o -name '*.js' \
        -o -name '*.json' -o -name '*.txt' -o -name '*.xml' \
     \) \
@@ -43,4 +46,4 @@ cargo build --release \
 mkdir -p dist/bin
 install -m 755 "$work/target/release/visitors" dist/bin/visitors
 
-find dist -type d -empty -delete
+find dist dist-get -type d -empty -delete

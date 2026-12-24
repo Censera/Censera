@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "src/**"
+      - "get/**"
       - "deploy/**"
       - "build.sh"
       - ".github/workflows/deploy.yml"
@@ -62,6 +63,13 @@ jobs:
           rsync -rlptz --delete --delete-excluded \
             --exclude='/bin/' \
             dist/ "deploy@$HOST:/var/www/censera.space/public/"
+
+      - name: Deploy download page
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          rsync -rlptz \
+            dist-get/ "deploy@$HOST:/var/www/get.censera.space/public/"
 
       - name: Deploy backend
         env:
