@@ -13,8 +13,6 @@
     "y": 3,
     "dir": "right"
   },
-  "functions": [
-    10
-  ],
+  "functions": [10],
   "fill": []
 }

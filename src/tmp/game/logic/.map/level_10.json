@@ -17,9 +17,6 @@
     "y": 9,
     "dir": "up"
   },
-  "functions": [
-    4,
-    4
-  ],
+  "functions": [4, 4],
   "fill": []
 }

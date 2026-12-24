@@ -14,11 +14,6 @@
     "y": 4,
     "dir": "right"
   },
-  "functions": [
-    12,
-    3,
-    3,
-    5
-  ],
+  "functions": [12, 3, 3, 5],
   "fill": []
 }

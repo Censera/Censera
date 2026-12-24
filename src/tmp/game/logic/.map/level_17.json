@@ -20,9 +20,6 @@
     "y": 7,
     "dir": "right"
   },
-  "functions": [
-    5,
-    4
-  ],
+  "functions": [5, 4],
   "fill": []
 }

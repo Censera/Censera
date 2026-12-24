@@ -1,4 +1,3 @@
-
 const CFG = {
   histCap: 3000,
   maxStack: 256,
@@ -75,9 +74,7 @@ const S = {
 
   speedIdx: (() => {
     const v = Number(store.get("speed", 1));
-    return Number.isInteger(v) && v >= 0
-      ? Math.min(v, SPEEDS.length - 1)
-      : 1;
+    return Number.isInteger(v) && v >= 0 ? Math.min(v, SPEEDS.length - 1) : 1;
   })(),
 };
 
@@ -634,10 +631,7 @@ function fitUI() {
   const slots = Math.max(6, ...S.program.map((f) => f.length));
   const cap = $("app").clientWidth * 0.55;
 
-  const sideWidth = Math.min(
-    Math.ceil((slots + 1) * t + slots * 4 + 6),
-    cap,
-  );
+  const sideWidth = Math.min(Math.ceil((slots + 1) * t + slots * 4 + 6), cap);
 
   const root = document.documentElement;
 
@@ -814,8 +808,7 @@ function applyToSlot(f, i) {
 
   if (!k) return;
 
-  if (["red", "blue", "green"].includes(k))
-    s.color = s.color === k ? null : k;
+  if (["red", "blue", "green"].includes(k)) s.color = s.color === k ? null : k;
   else if (k === "clear") {
     s.movement = null;
     s.color = null;

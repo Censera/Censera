@@ -1,36 +1,44 @@
 :root {
-    --green: oklch(66.395% 0.05664 137.472);
+  --green: oklch(66.395% 0.05664 137.472);
 }
 
 :target {
-    color: var(--info);
+  color: var(--info);
+}
+
+.download:focus-visible,
+.download:focus-visible s {
+  color: var(--info);
+  text-decoration: none;
+  outline: none;
+  font-weight: 700;
 }
 
 .source {
-    color: var(--secondary);
-    font-weight: 600;
+  color: var(--secondary);
+  font-weight: 600;
 }
 
 .link-block {
-    display: flex;
-    flex-direction: row;
-    gap: 1ch;
-    margin-left: 8ch;
+  display: flex;
+  flex-direction: row;
+  gap: 1ch;
+  margin-left: 8ch;
 }
 
 .OSes {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .downloads {
-    margin-top: 2.6rem;
+  margin-top: 2.6rem;
 }
 
 .bin {
-    padding-bottom: 1rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid oklch(from var(--fg) l c h / 7%);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid oklch(from var(--fg) l c h / 7%);
 }
 
 .bin:nth-last-child(-n + 1) {
@@ -38,11 +46,11 @@
 }
 
 .name {
-    color: var(--accent);
-    font-weight: 500;
+  color: var(--accent);
+  font-weight: 500;
 }
 
 .download {
-    color: var(--green);
-    font-weight: 600;
+  color: var(--green);
+  font-weight: 600;
 }

@@ -1,0 +1,30 @@
+html.showcase,
+html.showcase body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+html.showcase #bo7yra-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 1;
+}
+
+html.showcase .back {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    color: var(--text);
+    opacity: 0;
+    transition: opacity 250ms;
+}
+
+html.showcase .back:hover,
+html.showcase .back:focus-visible {
+    opacity: 1;
+}

@@ -361,11 +361,26 @@ button {
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%, 40% { transform: translateX(-5px); }
-  30%, 60% { transform: translateX(5px); }
-  50%, 80% { transform: translateX(-3px); }
-  40%, 90% { transform: translateX(1px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  40% {
+    transform: translateX(-5px);
+  }
+  30%,
+  60% {
+    transform: translateX(5px);
+  }
+  50%,
+  80% {
+    transform: translateX(-3px);
+  }
+  40%,
+  90% {
+    transform: translateX(1px);
+  }
 }
 
 #board.shake {

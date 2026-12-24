@@ -15,14 +15,6 @@
     "y": 6,
     "dir": "left"
   },
-  "functions": [
-    7,
-    6,
-    4
-  ],
-  "fill": [
-    "R",
-    "B",
-    "G"
-  ]
+  "functions": [7, 6, 4],
+  "fill": ["R", "B", "G"]
 }

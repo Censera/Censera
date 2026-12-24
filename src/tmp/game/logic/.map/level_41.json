@@ -13,12 +13,6 @@
     "y": 3,
     "dir": "right"
   },
-  "functions": [
-    5,
-    2,
-    2,
-    2,
-    2
-  ],
+  "functions": [5, 2, 2, 2, 2],
   "fill": []
 }

@@ -21,8 +21,6 @@
     "y": 10,
     "dir": "right"
   },
-  "functions": [
-    4
-  ],
+  "functions": [4],
   "fill": []
 }

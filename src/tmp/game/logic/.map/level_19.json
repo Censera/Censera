@@ -18,12 +18,6 @@
     "y": 8,
     "dir": "left"
   },
-  "functions": [
-    8
-  ],
-  "fill": [
-    "R",
-    "B",
-    "G"
-  ]
+  "functions": [8],
+  "fill": ["R", "B", "G"]
 }

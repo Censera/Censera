@@ -15,13 +15,6 @@
     "y": 1,
     "dir": "up"
   },
-  "functions": [
-    5,
-    10
-  ],
-  "fill": [
-    "R",
-    "B",
-    "G"
-  ]
+  "functions": [5, 10],
+  "fill": ["R", "B", "G"]
 }

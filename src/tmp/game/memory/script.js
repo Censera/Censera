@@ -169,19 +169,19 @@ function pick(cell) {
   if (cell !== expected) {
     S.phase = "wrong";
     tile.classList.add("miss");
-  
+
     board.classList.remove("shake");
     void board.offsetWidth;
     board.classList.add("shake");
-  
+
     later(() => {
       clearFeedback(tile, "miss");
-  
+
       later(() => {
         replaySequence();
       }, CFG.fadeMs);
     }, CFG.wrongMs);
-  
+
     return;
   }
 

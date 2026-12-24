@@ -38,7 +38,7 @@ if (chatgpt) {
             align-items: left;
             justify-content: center;
         ">
-        <p class="enter" style="--i: 0"><span class="highlight" >???????:</span> Chatgibiti umm... why amm I uh.. whoo is thisss <a href=about>guyy</a>?... uhhmm?</p>
+        <p class="enter" style="--i: 0"><span class="highlight" >???:</span> Chatgibiti umm... why amm I uh.. whoo is thisss <a href=about>guyy</a>?... uhhmm?</p>
         <p class="enter" style="--i: 2"><span class="highlight">Chatbootycheeks:</span> <a href="/fih"><img src="/.img/fih.webp" alt="fih pic" height="120" style="vertical-align: top;"/></a></p>
         </main>
     `;
