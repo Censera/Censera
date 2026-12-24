@@ -49,7 +49,7 @@ s {
   text-decoration-line: line-through;
   text-decoration-style: wavy;
   text-decoration-color: var(--secondary);
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-decoration-skip-ink: all;
 }
 

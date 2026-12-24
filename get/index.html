@@ -1,86 +1,115 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Downloads · Censera</title>
-    <link rel="stylesheet" href="/.css/global.css" />
-    <link rel="icon" href="https://censera.space/.img/favicon/pluh.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#242120" />
-    <meta
-      name="description"
-      content="Downloads for Censera software."
-    />
-    <meta name="format-detection" content="telephone=no" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="color-scheme" content="dark light" />
-    <meta property="og:title" content="Downloads · Censera" />
-    <meta property="og:description" content="Downloads for Censera software." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://get.censera.space" />
-    <link
-      rel="preload"
-      href="/.font/Lilex[wght].ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-    <style>
-      .downloads {
-        display: grid;
-        gap: 1rem;
-        margin-top: 2rem;
-      }
+    <head>
+        <meta charset="utf-8" />
+        <title>Downloads</title>
+        <link rel="stylesheet" href="/.css/global.css" />
+        <link rel="stylesheet" href="/.css/get.css" />
+        <link rel="icon" href="https://censera.space/.img/favicon/pluh.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#242120" />
+        <meta name="description" content="Downloads for Censera software." />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta name="color-scheme" content="dark light" />
+        <meta property="og:title" content="Downloads · Censera" />
+        <meta
+            property="og:description"
+            content="Downloads for Censera software."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://get.censera.space" />
+        <link
+            rel="preload"
+            href="/.font/Lilex[wght].ttf"
+            as="font"
+            type="font/ttf"
+            crossorigin
+        />
+    </head>
+    <body>
+        <main>
+            <h1 class="enter" style="--i: 0">Downloads</h1>
+            <p class="enter" style="--i: 1">Available binaries and releases.</p>
 
-      .download {
-        display: grid;
-        gap: 0.35rem;
-        padding: 1rem 1.15rem;
-        border: 1px solid oklch(from var(--fg) l c h / 14%);
-        border-radius: 0.35rem;
-        background: oklch(from var(--fg) l c h / 3%);
-      }
-
-      .download-name {
-        color: var(--fg);
-        font-weight: 500;
-      }
-
-      .download-path {
-        width: fit-content;
-        overflow-wrap: anywhere;
-        font-size: 0.9rem;
-      }
-
-      .download-hint {
-        color: var(--info);
-        font-size: 0.8rem;
-      }
-
-      @media (max-width: 520px) {
-        .download {
-          padding: 0.8rem;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1 class="enter" style="--i: 0">Downloads</h1>
-      <p class="enter" style="--i: 1">
-        Available binaries and releases.
-      </p>
-
-      <section class="downloads enter" style="--i: 2" aria-label="Available downloads">
-        <article class="download">
-          <span class="download-name">Kel [Linux/x64]</span>
-          <a class="download-path" href="/kel/latest/linux/x64/kel" download
-            >/kel/latest/linux/x64/kel</a
-          >
-          <span class="download-hint">Direct download</span>
-        </article>
-      </section>
-    </main>
-    <script src="/.js/main.js"></script>
-  </body>
+            <section
+                class="downloads enter"
+                style="--i: 2"
+                aria-label="Available downloads"
+            >
+                <article class="bin">
+                    <span class="name" id="#kel">Kel</span><span class="source" tilte="Closed Source Software">(CS)</span> Robozzle Solver
+                <br/>
+                    <div class="link-block">
+                        <div class="OSes">
+                            <a class="download" href="/kel/latest/linux/x64/kel" download
+                                >[<span class="os">Linux</span>/<snap class="arch">x64</snap>]</a
+                            >
+                    </div>
+                </div>
+                </article>
+                <article class="bin">
+                    <span class="name" id="#rat">Rat</span><span class="source" tilte="Closed Source Software">(CS)</span> Analysis Tool
+                <br/>
+                <div class="link-block">
+                    <div class="OSes">
+                        <a class="download" href="?" download
+                            >[<s><span class="os">Linux</span>/<snap class="arch">x64</snap></s>]</a
+                        >
+                        <a class="download" href="?" download
+                            >[<s><span class="os">Linux</span>/<snap class="arch">arm</snap></s>]</a
+                        >
+                    </div>
+                    <div class="OSes">
+                        <a class="download" href="?" download
+                            >[<s><span class="os">macOS</span>/<snap class="arch">x64</snap></s>]</a
+                        >
+                        <a class="download" href="?" download
+                            >[<s><span class="os">macOS</span>/<snap class="arch">arm</snap></s>]</a
+                        >
+                    </div>
+                    <div class="OSes">
+                        <a class="download" href="?" download
+                            >[<s><span class="os">Windows</span>/<snap class="arch">x64</snap></s>]</a
+                        >
+                        <a class="download" href="?" download
+                            >[<s><span class="os">Windows</span>/<snap class="arch">arm</snap></s>]</a
+                        >
+                    </div>
+                </div>
+                </article>
+                <article class="bin">
+                    <span class="name" id="#astry">Astry</span> Programming Language
+                <br/>
+                <div class="link-block">
+                    <div class="OSes">
+                        <a class="download" href="?" download
+                            >[<s><span class="os">Linux</span>/<snap class="arch">x64</snap></s>]</a
+                        >
+                        <a class="download" href="?" download
+                            >[<s><span class="os">Linux</span>/<snap class="arch">arm</snap></s>]</a
+                        >
+                    </div>
+                    <div class="OSes">
+                        <a class="download" href="?" download
+                            >[<s><span class="os">macOS</span>/<snap class="arch">x64</snap></s>]</a
+                        >
+                        <a class="download" href="?" download
+                            >[<s><span class="os">macOS</span>/<snap class="arch">arm</snap></s>]</a
+                        >
+                    </div>
+                    <div class="OSes">
+                        <a class="download" href="?" download
+                            >[<s><span class="os">Windows</span>/<snap class="arch">x64</snap></s>]</a
+                        >
+                        <a class="download" href="?" download
+                            >[<s><span class="os">Windows</span>/<snap class="arch">arm</snap></s>]</a
+                        >
+                    </div>
+                </div>
+                </article>
+            </section>
+        </main>
+        <script src="/.js/main.js"></script>
+    </body>
 </html>
