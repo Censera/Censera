@@ -1,7 +1,3 @@
-:root {
-  --green: oklch(66.395% 0.05664 137.472);
-}
-
 :target {
   color: var(--info);
 }

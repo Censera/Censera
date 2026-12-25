@@ -1,4 +1,5 @@
 dist/
+dist-get/
 visitors.sqlite3*
 
 target/

@@ -37,6 +37,7 @@
   --accent: oklch(70.4% 0.0898 55.952);
   --secondary: oklch(62.38% 0.12171 27.99);
   --info: oklch(67.253% 0.03436 224.5);
+  --green: oklch(66.395% 0.05664 137.472);
   --scroll: var(--accent);
 
   font-variant-ligatures: common-ligatures contextual;
