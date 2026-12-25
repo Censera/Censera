@@ -46,17 +46,25 @@
 
       <footer class="chat-footer">
         <form id="chat-form" class="chat-form">
-          <textarea
-            id="chat-input"
-            name="message"
-            rows="1"
-            maxlength="500"
-            placeholder="Hello..."
-            aria-label="Write a message"
-            autocomplete="off"
-            spellcheck="true"
-            disabled
-          ></textarea>
+          <div class="chat-input-wrap">
+            <div
+              id="chat-highlight"
+              class="chat-highlight"
+              aria-hidden="true"
+            ></div>
+
+            <textarea
+              id="chat-input"
+              name="message"
+              rows="1"
+              maxlength="500"
+              placeholder="Hello..."
+              aria-label="Write a message"
+              autocomplete="off"
+              spellcheck="true"
+              disabled
+            ></textarea>
+          </div>
 
           <button
             id="chat-send"

@@ -5,6 +5,7 @@ const $ = (id) => document.getElementById(id);
 const list = $("chat-messages");
 const form = $("chat-form");
 const input = $("chat-input");
+const highlight = $("chat-highlight");
 const sendButton = $("chat-send");
 const notice = $("chat-notice");
 
@@ -30,6 +31,68 @@ const dateFormat = new Intl.DateTimeFormat(undefined, {
   month: "short",
   day: "numeric",
 });
+
+const publicCommands = new Set([
+  "/help",
+]);
+
+const ownerCommands = new Set([
+  "/help",
+  "/ban",
+  "/unban",
+  "/rename",
+  "/name",
+  "/delete",
+  "/delete-last",
+  "/clear",
+]);
+
+function formatDisplayName(name) {
+  const base = name.replace(/-[A-Z0-9]{5,}$/, "");
+
+  return base.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
+}
+
+function updateCommandHighlight() {
+  if (!input || !highlight) return;
+
+  const value = input.value;
+  const match = value.match(/^(\S+)([\s\S]*)$/);
+
+  highlight.replaceChildren();
+
+  if (!match) {
+    highlight.textContent = value || "\u200b";
+    return;
+  }
+
+  const [, firstWord, remainder] = match;
+  const commands = isOwner ? ownerCommands : publicCommands;
+
+  if (commands.has(firstWord)) {
+    const command = document.createElement("span");
+
+    command.className = "chat-highlight-command";
+    command.textContent = firstWord;
+
+    highlight.append(command);
+    highlight.append(document.createTextNode(remainder));
+  } else {
+    highlight.textContent = value;
+  }
+}
+
+function syncHighlightScroll() {
+  if (!input || !highlight) return;
+
+  highlight.scrollTop = input.scrollTop;
+  highlight.scrollLeft = input.scrollLeft;
+}
+
+function updateInputHighlight() {
+  updateCommandHighlight();
+  syncHighlightScroll();
+}
 
 function setNotice(value) {
   if (notice) notice.textContent = value;
@@ -119,7 +182,8 @@ function createMessage(message, showName) {
     const name = document.createElement("span");
 
     name.className = "chat-message-name";
-    name.textContent = message.name;
+    name.textContent = formatDisplayName(message.name);
+    name.title = message.name;
 
     item.append(name);
   }
@@ -367,6 +431,7 @@ function handleEvent(event) {
         document.body.dataset.owner = String(isOwner);
       }
 
+      updateCommandHighlight();
       updateComposer();
       break;
 
@@ -379,6 +444,7 @@ function handleEvent(event) {
         input.value = "";
         input.style.height = "auto";
         pendingBody = null;
+        updateInputHighlight();
         updateComposer();
       }
 
@@ -390,6 +456,7 @@ function handleEvent(event) {
         input.value = "";
         input.style.height = "auto";
         pendingBody = null;
+        updateInputHighlight();
         updateComposer();
       }
 
@@ -407,6 +474,7 @@ function handleEvent(event) {
         input.value = "";
         input.style.height = "auto";
         pendingBody = null;
+        updateInputHighlight();
         updateComposer();
       }
 
@@ -572,7 +640,13 @@ if (input) {
   input.addEventListener("input", () => {
     input.style.height = "auto";
     input.style.height = `${Math.min(input.scrollHeight, 128)}px`;
+
+    updateInputHighlight();
     updateComposer();
+  });
+
+  input.addEventListener("scroll", syncHighlightScroll, {
+    passive: true,
   });
 
   input.addEventListener("keydown", (event) => {
@@ -591,6 +665,7 @@ if (!list) {
   console.error("Chat: missing #chat-messages");
 } else {
   updateComposer();
+  updateInputHighlight();
 
   const promise = (async () => {
     try {
@@ -616,6 +691,7 @@ if (!list) {
         document.body.dataset.owner = String(isOwner);
       }
 
+      updateCommandHighlight();
       updateComposer();
       connect();
     } catch (error) {
