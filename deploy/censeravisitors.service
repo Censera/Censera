@@ -7,6 +7,8 @@ Type=simple
 User=censeravisitors
 Group=censeravisitors
 WorkingDirectory=/var/lib/censeravisitors
+Environment=CHAT_ALLOWED_ORIGIN=https://censera.space
+EnvironmentFile=-/etc/censera/chat.env
 
 Environment=VISITORS_ADDR=127.0.0.1:8787
 Environment=VISITORS_DB=/var/lib/censeravisitors/visitors.sqlite3
