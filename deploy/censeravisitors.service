@@ -1,5 +1,5 @@
 [Unit]
-Description=censera.space Counter API
+Description=censera.space API and chat
 After=network.target
 
 [Service]
@@ -10,6 +10,8 @@ WorkingDirectory=/var/lib/censeravisitors
 
 Environment=VISITORS_ADDR=127.0.0.1:8787
 Environment=VISITORS_DB=/var/lib/censeravisitors/visitors.sqlite3
+Environment=CHAT_ALLOWED_ORIGIN=https://censera.space
+EnvironmentFile=-/etc/censera/chat.env
 
 ExecStart=/var/www/censera.space/bin/visitors
 Restart=on-failure
@@ -17,16 +19,24 @@ RestartSec=3
 
 StateDirectory=censeravisitors
 StateDirectoryMode=0750
+UMask=0027
+LimitNOFILE=4096
+MemoryMax=384M
+TasksMax=64
 
 NoNewPrivileges=true
 PrivateTmp=true
+PrivateDevices=true
 ProtectSystem=strict
 ProtectHome=true
 ProtectKernelTunables=true
 ProtectKernelModules=true
 ProtectControlGroups=true
+ProtectProc=invisible
 LockPersonality=true
 RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 
 [Install]
 WantedBy=multi-user.target

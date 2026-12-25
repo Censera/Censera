@@ -1,0 +1,73 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#242120" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="description" content="A small public chatroom on Censera" />
+
+    <meta property="og:title" content="Chatroom" />
+    <meta property="og:description" content="A small public chatroom" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://censera.space/chat" />
+
+    <title>Chatroom</title>
+
+    <link rel="stylesheet" href="/.css/global.css" />
+    <link rel="stylesheet" href="/.css/chat.css" />
+    <link rel="icon" href="/.img/favicon/huh.ico" />
+
+    <script defer src="/.js/main.js"></script>
+    <script defer src="/.js/chat.js"></script>
+  </head>
+
+  <body class="chat-page">
+    <main class="chat-shell">
+      <header class="chat-header">
+        <h1>Chatroom</h1>
+        <nav class="chat-back">
+          <a href="/">Home</a>
+        </nav>
+      </header>
+
+      <section class="chat-content" aria-label="Public conversation">
+        <ol
+          id="chat-messages"
+          class="chat-messages"
+          aria-live="polite"
+          aria-relevant="additions text"
+        >
+          <li class="chat-placeholder">Loading...</li>
+        </ol>
+      </section>
+
+      <footer class="chat-footer">
+        <form id="chat-form" class="chat-form">
+          <textarea
+            id="chat-input"
+            name="message"
+            rows="1"
+            maxlength="500"
+            placeholder="Hello..."
+            aria-label="Write a message"
+            autocomplete="off"
+            spellcheck="true"
+            disabled
+          ></textarea>
+
+          <button
+            id="chat-send"
+            type="submit"
+            aria-label="Send message"
+            disabled
+          >
+            <span aria-hidden="true">-&gt;</span>
+          </button>
+        </form>
+      </footer>
+    </main>
+  </body>
+</html>
