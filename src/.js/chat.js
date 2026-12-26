@@ -32,9 +32,7 @@ const dateFormat = new Intl.DateTimeFormat(undefined, {
   day: "numeric",
 });
 
-const publicCommands = new Set([
-  "/help",
-]);
+const publicCommands = new Set(["/help"]);
 
 const ownerCommands = new Set([
   "/help",
@@ -103,49 +101,29 @@ function updateComposer() {
 
   const connected = socket?.readyState === WebSocket.OPEN;
 
-  input.disabled =
-    !connected ||
-    !canSend ||
-    pendingBody !== null;
+  input.disabled = !connected || !canSend || pendingBody !== null;
 
   if (sendButton) {
     sendButton.disabled =
-      !connected ||
-      !canSend ||
-      pendingBody !== null ||
-      !input.value.trim();
+      !connected || !canSend || pendingBody !== null || !input.value.trim();
   }
 }
 
 function localDayKey(timestamp) {
   const date = new Date(timestamp * 1000);
 
-  return [
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate(),
-  ].join("-");
+  return [date.getFullYear(), date.getMonth(), date.getDate()].join("-");
 }
 
 function dateLabel(timestamp) {
   const date = new Date(timestamp * 1000);
   const now = new Date();
 
-  const today = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate(),
-  );
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-  const day = new Date(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate(),
-  );
+  const day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
 
-  const difference = Math.round(
-    (today - day) / 86_400_000,
-  );
+  const difference = Math.round((today - day) / 86_400_000);
 
   if (difference === 0) return "Today";
   if (difference === 1) return "Yesterday";
@@ -204,9 +182,7 @@ function renderMessages(forceBottom = false, preserve = null) {
   const previousHeight = preserve?.height ?? list.scrollHeight;
 
   const wasAtBottom =
-    list.scrollHeight -
-    list.scrollTop -
-    list.clientHeight < 100;
+    list.scrollHeight - list.scrollTop - list.clientHeight < 100;
 
   const previousTop = preserve?.top ?? list.scrollTop;
 
@@ -241,9 +217,7 @@ function renderMessages(forceBottom = false, preserve = null) {
     }
 
     const isEvent = message.kind === "event";
-    const showName =
-      !isEvent &&
-      (!previous || previous.name !== message.name);
+    const showName = !isEvent && (!previous || previous.name !== message.name);
 
     fragment.append(createMessage(message, showName));
     previous = isEvent ? null : message;
@@ -254,8 +228,7 @@ function renderMessages(forceBottom = false, preserve = null) {
   if (forceBottom || wasAtBottom) {
     list.scrollTop = list.scrollHeight;
   } else if (preserve) {
-    list.scrollTop =
-      previousTop + (list.scrollHeight - previousHeight);
+    list.scrollTop = previousTop + (list.scrollHeight - previousHeight);
   } else {
     list.scrollTop = previousTop;
   }
@@ -272,10 +245,7 @@ function addMessage(message) {
     return;
   }
 
-  if (
-    message.kind !== "event" &&
-    typeof message.name !== "string"
-  ) {
+  if (message.kind !== "event" && typeof message.name !== "string") {
     return;
   }
 
@@ -306,13 +276,10 @@ function addSystemEvent(body, level = "info", createdAt = Date.now() / 1000) {
 
 async function loadHistory() {
   try {
-    const response = await fetch(
-      "/api/chat/messages?limit=100",
-      {
-        credentials: "same-origin",
-        cache: "no-store",
-      },
-    );
+    const response = await fetch("/api/chat/messages?limit=100", {
+      credentials: "same-origin",
+      cache: "no-store",
+    });
 
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
@@ -346,11 +313,7 @@ async function loadHistory() {
 }
 
 async function loadOlder() {
-  if (
-    !hasMoreHistory ||
-    loadingOlder ||
-    messages.size === 0
-  ) {
+  if (!hasMoreHistory || loadingOlder || messages.size === 0) {
     return;
   }
 
@@ -533,12 +496,9 @@ function handleEvent(event) {
 function connect() {
   clearTimeout(reconnectTimer);
 
-  const scheme =
-    location.protocol === "https:" ? "wss:" : "ws:";
+  const scheme = location.protocol === "https:" ? "wss:" : "ws:";
 
-  const next = new WebSocket(
-    `${scheme}//${location.host}/api/chat/ws`,
-  );
+  const next = new WebSocket(`${scheme}//${location.host}/api/chat/ws`);
 
   socket = next;
 
@@ -610,10 +570,12 @@ function sendMessage() {
 
   pendingBody = body;
 
-  socket.send(JSON.stringify({
-    type: "message",
-    body,
-  }));
+  socket.send(
+    JSON.stringify({
+      type: "message",
+      body,
+    }),
+  );
 
   setNotice("");
   updateComposer();
@@ -650,11 +612,7 @@ if (input) {
   });
 
   input.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Enter" &&
-      !event.shiftKey &&
-      !event.isComposing
-    ) {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
       event.preventDefault();
       sendMessage();
     }
@@ -669,13 +627,10 @@ if (!list) {
 
   const promise = (async () => {
     try {
-      const response = await fetch(
-        "/api/chat/session",
-        {
-          credentials: "same-origin",
-          cache: "no-store",
-        },
-      );
+      const response = await fetch("/api/chat/session", {
+        credentials: "same-origin",
+        cache: "no-store",
+      });
 
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
